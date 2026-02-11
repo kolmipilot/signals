@@ -1,4 +1,3 @@
-PREP(init);
 PREP(Disperse);
 PREP(Rally);
 PREP(FollowMe);
@@ -37,5 +36,3 @@ PREP(NumberFour);
 PREP(NumberThree);
 PREP(NumberTwo);
 PREP(NumberOne);
-PREP(EnableCircle);
-PREP(DisableCircle);
