@@ -17,7 +17,7 @@ description     = "This mod adds configurable hand signals accessible from the A
 action          = "https://github.com/kolmipilot/signals";                                                                                                // Website URL, that can accessed from the expansions menu 
 actionName      = "GitHub";                                                                                                                        // label of button/tooltip in extension menu
 
-overviewPicture = "SignalIcon1024x1024.paa";
+overviewPicture = "img\SignalIcon1024x1024.paa";
 overviewText = "overviewText";
 
 overviewFootnote = "overviewFootnote";
