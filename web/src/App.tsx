@@ -3,7 +3,7 @@ import { decode, encode, readItems } from './code';
 import { ImportDialog, SignalPicker } from './Dialogs';
 import { problemText, strings } from './i18n';
 import { Inspector } from './Inspector';
-import { type Action, type Entry, type Lang, type Menu, type Wheel as WheelData, MAX, data, iconOf, iconUrl, nameOf, newAction, newMenu, problems, uid } from './model';
+import { type Action, type Entry, type Lang, type Menu, type Wheel as WheelData, MAX, data, iconOf, iconUrl, nameOf, newAction, newMenu, problems, uid, usesSog } from './model';
 import { Wheel } from './Wheel';
 
 const SAVED = 'signals-wheel', LANG = 'signals-lang';
@@ -145,6 +145,7 @@ export function App() {
       <div {...drop} className={`item${e.uid === selected ? ' selected' : ''}${dropOn === e.uid ? ' drop' : ''}${bad ? ' bad' : ''}`}>
         <button onClick={() => select(e.uid)}>
           <img src={iconUrl(iconOf(e))} alt="" draggable={false} /><span>{nameOf(e, lang)}</span>
+          {usesSog(e) && <b className="sog" title={t.sogRequired}>SOG</b>}
           {e.kind === 'm' && <small>{e.children.length}</small>}
         </button>
       </div>
@@ -231,6 +232,7 @@ export function App() {
             <input value={wheel.name} maxLength={40} placeholder={t.wheelNamePlaceholder} onChange={(e) => change({ ...wheel, name: e.target.value }, 'name')} /></label>
           <button className="primary" disabled={issues.length > 0} onClick={copy}>{copied === 'yes' ? `✓ ${t.copied}` : t.copy}</button>
         </div>
+        {wheel.items.some(usesSog) && <p className="sog-note" role="status"><b className="sog">SOG</b> <strong>{t.sogTitle}</strong> {t.sogHelp} {t.sogIcons}</p>}
         {issues.length > 0 ? (
           <ul className="error" role="alert">{issues.map((i, n) => {
             const where = wheel.items.find((e) => e.uid === i.uid);

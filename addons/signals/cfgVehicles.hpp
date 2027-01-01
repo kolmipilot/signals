@@ -93,6 +93,10 @@ class CfgVehicles {
                         name = CSTRING(preset_Simple);
                         value = "Simple";
                     };
+                    class Sog {
+                        name = CSTRING(preset_Sog);
+                        value = "Sog";
+                    };
                     class Custom {
                         name = CSTRING(preset_Custom);
                         value = "Custom";

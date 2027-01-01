@@ -4,7 +4,8 @@
 // A ring can have 1 to 10 slices, there is a set of textures for every size (tools/icons/generate.mjs).
 // Which categories are on the wheel is set in CfgPresets.hpp or by the Eden module.
 // keybinds = 1 registers a (by default unbound) CBA keybind for every signal of the category.
-// gestures[]: one is picked at random. "ace_gestures_..." are the ACE ones, everything else is vanilla.
+// gestures[]: one is picked at random. "ace_gestures_..." are the ACE ones, everything else is vanilla or from a DLC.
+// fallbackIcon, fallbackGestures[]: used when the icon is missing, for signals which need a DLC.
 
 class GVAR(categories) {
     class Movement {
@@ -49,6 +50,13 @@ class GVAR(categories) {
         icon = QPATHTOF(img\CategoryNumbers.paa);
         keybinds = 0;
         signals[] = {"NumberOne", "NumberTwo", "NumberThree", "NumberFour", "NumberFive", "NumberSix", "NumberSeven", "NumberEight", "NumberNine", "NumberZero"};
+    };
+    // More than 10 signals, so it can only be a part of a submenu. The wheel of the DLC is the preset Sog.
+    class Sog {
+        displayName = CSTRING(category_Sog);
+        icon = QPATHTOF(img\IconStar.paa);
+        keybinds = 0;
+        signals[] = {"SogRegroup", "SogAttack", "SogMoveRight", "SogEnemySpotted", "SogTrap", "SogFreeze", "SogGetDown", "SogMoveOut", "SogMoveLeft", "SogCover", "SogObserve", "SogLine", "SogColumn", "SogDoubleTime", "SogOK", "SogNo"};
     };
 };
 
@@ -299,5 +307,120 @@ class GVAR(signals) {
         displayName = CSTRING(signal_NumberZero);
         icon = QPATHTOF(img\NumberZero.paa);
         gestures[] = {};
+    };
+
+    // --- SOG Prairie Fire ---
+    // Gestures and icons are in the DLC. Without it the fallback is used, so a mission does not break.
+    class SogRegroup {
+        displayName = CSTRING(signal_SogRegroup);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_002_ca.paa";
+        gestures[] = {"vn_handsignal_regroup"};
+        fallbackIcon = QPATHTOF(img\SignalRally.paa);
+        fallbackGestures[] = {"ace_gestures_regroup"};
+    };
+    class SogAttack {
+        displayName = CSTRING(signal_SogAttack);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_003_ca.paa";
+        gestures[] = {"vn_handsignal_attack"};
+        fallbackIcon = QPATHTOF(img\SignalAttack.paa);
+        fallbackGestures[] = {"gestureGo", "gestureGoB"};
+    };
+    class SogMoveRight {
+        displayName = CSTRING(signal_SogMoveRight);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_004_ca.paa";
+        gestures[] = {"vn_handsignal_move_right"};
+        fallbackIcon = QPATHTOF(img\MoveRight.paa);
+        fallbackGestures[] = {"gestureGo", "gestureGoB"};
+    };
+    class SogEnemySpotted {
+        displayName = CSTRING(signal_SogEnemySpotted);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_005_ca.paa";
+        gestures[] = {"vn_handsignal_spotted"};
+        fallbackIcon = QPATHTOF(img\SignalEnemySpotted.paa);
+        fallbackGestures[] = {"ace_gestures_point"};
+    };
+    class SogTrap {
+        displayName = CSTRING(signal_SogTrap);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_010_ca.paa";
+        gestures[] = {"vn_handsignal_trap"};
+        fallbackIcon = QPATHTOF(img\IconMine.paa);
+        fallbackGestures[] = {"ace_gestures_warning"};
+    };
+    class SogFreeze {
+        displayName = CSTRING(signal_SogFreeze);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_001_ca.paa";
+        gestures[] = {"vn_handsignal_freeze"};
+        fallbackIcon = QPATHTOF(img\SignalFreeze.paa);
+        fallbackGestures[] = {"ace_gestures_freeze"};
+    };
+    class SogGetDown {
+        displayName = CSTRING(signal_SogGetDown);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_006_ca.paa";
+        gestures[] = {"vn_handsignal_down"};
+        fallbackIcon = QPATHTOF(img\IconArrowDown.paa);
+        fallbackGestures[] = {"ace_gestures_cover"};
+    };
+    class SogMoveOut {
+        displayName = CSTRING(signal_SogMoveOut);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_016_ca.paa";
+        gestures[] = {"vn_handsignal_move_out"};
+        fallbackIcon = QPATHTOF(img\MoveAdvance.paa);
+        fallbackGestures[] = {"gestureAdvance"};
+    };
+    class SogMoveLeft {
+        displayName = CSTRING(signal_SogMoveLeft);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_008_ca.paa";
+        gestures[] = {"vn_handsignal_move_left"};
+        fallbackIcon = QPATHTOF(img\MoveLeft.paa);
+        fallbackGestures[] = {"gestureGo", "gestureGoB"};
+    };
+    class SogCover {
+        displayName = CSTRING(signal_SogCover);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_009_ca.paa";
+        gestures[] = {"vn_handsignal_cover"};
+        fallbackIcon = QPATHTOF(img\SignalTakeCover.paa);
+        fallbackGestures[] = {"ace_gestures_cover"};
+    };
+    class SogObserve {
+        displayName = CSTRING(signal_SogObserve);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_007_ca.paa";
+        gestures[] = {"vn_handsignal_observe"};
+        fallbackIcon = QPATHTOF(img\SignalLook.paa);
+        fallbackGestures[] = {"ace_gestures_point"};
+    };
+    class SogLine {
+        displayName = CSTRING(signal_SogLine);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_011_ca.paa";
+        gestures[] = {"vn_handsignal_line"};
+        fallbackIcon = QPATHTOF(img\FormationLine.paa);
+        fallbackGestures[] = {};
+    };
+    class SogColumn {
+        displayName = CSTRING(signal_SogColumn);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_012_ca.paa";
+        gestures[] = {"vn_handsignal_column"};
+        fallbackIcon = QPATHTOF(img\FormationColumn.paa);
+        fallbackGestures[] = {};
+    };
+    class SogDoubleTime {
+        displayName = CSTRING(signal_SogDoubleTime);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_013_ca.paa";
+        gestures[] = {"vn_handsignal_double"};
+        fallbackIcon = QPATHTOF(img\IconArrowUp.paa);
+        fallbackGestures[] = {"gestureAdvance"};
+    };
+    class SogOK {
+        displayName = CSTRING(signal_SogOK);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_014_ca.paa";
+        gestures[] = {"vn_handsignal_ok"};
+        fallbackIcon = QPATHTOF(img\ReplyAffirmative.paa);
+        fallbackGestures[] = {"gestureYes"};
+    };
+    class SogNo {
+        displayName = CSTRING(signal_SogNo);
+        icon = "vn\ui_f_vietnam\ui\wheelmenu\img\handsignals\ui_wm_selector_hand_015_ca.paa";
+        gestures[] = {"vn_handsignal_no"};
+        fallbackIcon = QPATHTOF(img\ReplyNegative.paa);
+        fallbackGestures[] = {"gestureNo"};
     };
 };

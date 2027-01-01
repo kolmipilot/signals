@@ -21,6 +21,7 @@ Place the Eden module *Systems (F5) > Hand Signals > Signal Wheel*. It sets the 
 
 - **Default**: all signals in 7 categories
 - **Simple**: 8 signals in one ring, no submenus
+- **SOG Prairie Fire** (requires the DLC): the 10 gestures of its gesture menu, in the same order
 - **Custom**: build your own wheel in the [web editor](https://kolmipilot.github.io/signals/), copy the code and paste it into the module. Own names, icons, gestures, messages and scripts are possible.
 
 The format of the code is described in [docs/wheel-code.md](docs/wheel-code.md).

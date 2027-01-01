@@ -24,6 +24,9 @@ const en = {
   errFormat: 'This code is damaged or incomplete.', errVersion: 'This code was made for a newer version of the editor. Reload the page.',
   replaceConfirm: 'This replaces your current wheel. You can undo it.', full: 'Full, 10 is the limit', newMenu: 'New menu', newAction: 'New action',
   language: 'Language', previewHint: 'Hover to try it out, click to edit.', emptyRing: 'Add actions', source: 'Source code',
+  sogRequired: 'SOG Prairie Fire required', sogTitle: 'This wheel requires SOG Prairie Fire.',
+  sogHelp: 'Load the DLC on the server and for every player. Without it the marked actions use similar gestures and icons of the mod.',
+  sogIcons: 'This page shows similar icons of the mod, the real SOG icons appear in the game.', sogAction: 'Gesture or icon from SOG Prairie Fire.',
 };
 const pl: typeof en = {
   title: 'Edytor koła sygnałów', subtitle: "do moda Arma 3 kolmipilot's hand signals",
@@ -49,6 +52,9 @@ const pl: typeof en = {
   errFormat: 'Ten kod jest uszkodzony lub niepełny.', errVersion: 'Ten kod powstał w nowszej wersji edytora. Odśwież stronę.',
   replaceConfirm: 'To zastąpi obecne koło. Możesz to cofnąć.', full: 'Pełne, limit to 10', newMenu: 'Nowe menu', newAction: 'Nowa akcja',
   language: 'Język', previewHint: 'Najedź, aby wypróbować, kliknij, aby edytować.', emptyRing: 'Dodaj akcje', source: 'Kod źródłowy',
+  sogRequired: 'wymaga SOG Prairie Fire', sogTitle: 'To koło wymaga SOG Prairie Fire.',
+  sogHelp: 'Dodatek musi być wczytany na serwerze i u każdego gracza. Bez niego oznaczone akcje użyją podobnych gestów i ikon z moda.',
+  sogIcons: 'Strona pokazuje podobne ikony z moda, prawdziwe ikony SOG widać w grze.', sogAction: 'Gest lub ikona z SOG Prairie Fire.',
 };
 export const strings: Record<Lang, typeof en> = { en, pl };
 export type Strings = typeof en;
@@ -64,7 +70,7 @@ export const problemText: Record<Lang, Record<Problem, string>> = {
   },
 };
 
-/** Checked in the game: CfgMovesBasic >> ManActions */
+/** Checked in the game by watching them. gestureAttack exists too, but the soldier does not move. */
 export const gestures: { id: string; en: string; pl: string }[] = [
   { id: 'ace_gestures_hold', en: 'Hold (open hand up)', pl: 'Stój (otwarta dłoń w górze)' },
   { id: 'ace_gestures_freeze', en: 'Freeze (fist up)', pl: 'Zamarcie (pięść w górze)' },
@@ -75,8 +81,8 @@ export const gestures: { id: string; en: string; pl: string }[] = [
   { id: 'ace_gestures_engage', en: 'Engage', pl: 'Atakuj' },
   { id: 'ace_gestures_warning', en: 'Warning', pl: 'Ostrzeżenie' },
   { id: 'gestureHi', en: 'Wave', pl: 'Machanie' },
-  { id: 'gestureHiB', en: 'Wave 2', pl: 'Machanie 2' },
-  { id: 'gestureHiC', en: 'Wave 3', pl: 'Machanie 3' },
+  { id: 'gestureHiB', en: 'Casual salute', pl: 'Niedbały salut' },
+  { id: 'gestureHiC', en: 'Raise a hand briefly', pl: 'Krótkie uniesienie dłoni' },
   { id: 'gestureYes', en: 'Yes', pl: 'Tak' },
   { id: 'gestureNo', en: 'No', pl: 'Nie' },
   { id: 'gestureNod', en: 'Nod', pl: 'Kiwnięcie głową' },
@@ -86,7 +92,6 @@ export const gestures: { id: string; en: string; pl: string }[] = [
   { id: 'gestureAdvance', en: 'Advance', pl: 'Naprzód 2' },
   { id: 'gestureUp', en: 'Up', pl: 'W górę' },
   { id: 'gesturePoint', en: 'Point 2', pl: 'Wskazanie 2' },
-  { id: 'gestureAttack', en: 'Attack', pl: 'Do ataku' },
   { id: 'gestureCover', en: 'Cover 2', pl: 'Do osłony 2' },
   { id: 'gestureFreeze', en: 'Freeze 2', pl: 'Zamarcie 2' },
   { id: 'gestureCeaseFire', en: 'Cease fire', pl: 'Wstrzymaj ogień' },
@@ -104,5 +109,5 @@ export const iconNames: Record<string, [string, string]> = {
   IconKey: ['Key', 'Klucz'], IconLight: ['Light', 'Światło'], IconLock: ['Lock', 'Kłódka'], IconMedical: ['Medical', 'Medyk'], IconMine: ['Mine', 'Mina'],
   IconParachute: ['Parachute', 'Spadochron'], IconPin: ['Pin', 'Pinezka'], IconPlane: ['Plane', 'Samolot'], IconQuestion: ['Question', 'Pytanie'],
   IconRadio: ['Radio', 'Radio'], IconSkull: ['Skull', 'Czaszka'], IconStar: ['Star', 'Gwiazda'], IconStop: ['Stop', 'Stop'], IconTank: ['Tank', 'Czołg'],
-  IconTruck: ['Truck', 'Ciężarówka'], IconWarning: ['Warning', 'Uwaga'], IconWheel: ['Wheel', 'Koło'], IconWrench: ['Wrench', 'Naprawa'],
+  IconTruck: ['Truck', 'Ciężarówka'], IconWarning: ['Warning', 'Uwaga'], IconWheel: ['Wheel', 'Koło'], IconWrench: ['Wrench', 'Naprawa'], SignalCircle: ['Circle', 'Kółko'],
 };

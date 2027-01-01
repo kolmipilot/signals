@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { IconPicker, SignalPicker } from './Dialogs';
 import { type Strings, gestures } from './i18n';
-import { type Action, type Entry, type Lang, type Menu, MAX, baseIcon, baseName, iconOf, iconUrl, isPath, messageOf, signalById } from './model';
+import { type Action, type Entry, type Lang, type Menu, MAX, baseIcon, baseName, iconOf, iconUrl, isOwnPath, isPath, messageOf, signalById, sogSignals, usesSog } from './model';
 
 interface Props {
   entry: Entry; parent: Menu | null; menus: Menu[]; mainCount: number; index: number; count: number; t: Strings; lang: Lang;
@@ -11,7 +11,7 @@ interface Props {
 export function Inspector({ entry, parent, menus, mainCount, index, count, t, lang, onChange, onRemove, onDuplicate, onShift, onMoveTo }: Props) {
   const [dialog, setDialog] = useState<'icon' | 'signal' | null>(null);
   const action = entry.kind === 'a' ? entry : null;
-  const known = !action || ['', '-'].includes(action.gesture) || gestures.some((g) => g.id === action.gesture);
+  const known = !action || ['', '-'].includes(action.gesture) || gestures.some((g) => g.id === action.gesture) || sogSignals.some((s) => s.gestures[0] === action.gesture);
   const [otherGesture, setOtherGesture] = useState(!known);
   const signalGesture = action && signalById.get(action.signal)?.gestures[0];
   const targets = menus.filter((m) => m.uid !== parent?.uid && m.children.length < MAX);
@@ -40,6 +40,8 @@ export function Inspector({ entry, parent, menus, mainCount, index, count, t, la
       </div>
       {entry.icon && iconOf(entry) !== baseIcon(entry) && <button className="link" onClick={() => onChange({ icon: '' })}>{t.icon}: {t.resetIcon.toLowerCase()}</button>}
 
+      {action && usesSog(action) && <p className="sog-note"><b className="sog">SOG</b> {t.sogAction}</p>}
+
       {action && (
         <>
           <div className="field">
@@ -60,6 +62,9 @@ export function Inspector({ entry, parent, menus, mainCount, index, count, t, la
               <option value="">{action.signal && signalGesture ? t.gestureDefault : t.gestureNone}</option>
               {action.signal && signalGesture && <option value="-">{t.gestureNone}</option>}
               {gestures.map((g) => <option key={g.id} value={g.id}>{g[lang]}</option>)}
+              <optgroup label={t.sogRequired}>
+                {sogSignals.map((s) => <option key={s.id} value={s.gestures[0]}>SOG: {s.name[lang]}</option>)}
+              </optgroup>
               <option value="other">{t.gestureOther}</option>
             </select>
           </label>
@@ -87,11 +92,11 @@ export function Inspector({ entry, parent, menus, mainCount, index, count, t, la
         </>
       )}
 
-      <details open={isPath(entry.icon) || Boolean(action?.script) || undefined}>
+      <details open={isOwnPath(entry.icon) || Boolean(action?.script) || undefined}>
         <summary>{t.advanced}</summary>
         <label className="field">
           <span>{t.iconPath}</span>
-          <input className="mono" spellCheck={false} placeholder="images\icon.paa" value={isPath(entry.icon) ? entry.icon : ''}
+          <input className="mono" spellCheck={false} placeholder="images\icon.paa" value={isOwnPath(entry.icon) ? entry.icon : ''}
             onChange={(e) => { const v = e.target.value; onChange({ icon: !v || isPath(v) ? v : `${v}.paa` }); }} />
           <small>{t.iconPathHelp}</small>
         </label>

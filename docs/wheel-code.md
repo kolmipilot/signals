@@ -16,8 +16,9 @@ The Eden module "Signal Wheel" takes this code. Normally the [web editor](https:
 **Action** `["a", signal, name, icon, gesture, message, script, where]`
 
 - `signal`: a signal of the mod (classes in `addons/signals/CfgSignals.hpp`) or `""`. Everything empty or missing below comes from the signal.
+  The 16 signals starting with `Sog` need SOG Prairie Fire. Without it they use similar gestures and icons of the mod.
 - `icon`: name of an icon of the mod without the extension, e.g. `IconCar`, or a path to a `.paa` of the mission or another mod
-- `gesture`: action or gesture for `playActionNow`, or a full body animation (`CfgMovesMaleSdr >> States`). `"-"`: none
+- `gesture`: action or gesture for `playActionNow`, or a full body animation (`CfgMovesMaleSdr >> States`). If it does not exist, the gesture of the signal is used. `"-"`: none
 - `message`: text the players in range see. Empty: the name in capitals. `"-"`: no message
 - `script`: SQF, gets `params ["_unit", "_id"]` and may use `sleep`
 - `where`: `0` player who signals, `1` every player in range, `2` server

@@ -60,6 +60,19 @@ private _fnc_icon = {
     _default
 };
 
+// Gestures of a mod or DLC which is not loaded: the ones of the signal
+private _fnc_gestures = {
+    params ["_gesture", "_default"];
+    if (
+        isText (configFile >> "CfgMovesBasic" >> "ManActions" >> _gesture)
+        || {isClass (configFile >> "CfgGesturesMale" >> "States" >> _gesture)}
+        || {isClass (configFile >> "CfgMovesMaleSdr" >> "States" >> _gesture)}
+    ) exitWith {[_gesture]};
+
+    WARNING_1("Gesture not found [%1]",_gesture);
+    _default
+};
+
 private _fnc_valid = {
     params ["_entry", "_strings"];
     _entry isEqualType [] && {(_entry select [0, _strings]) findIf {!(_x isEqualType "")} == -1}
@@ -95,7 +108,7 @@ private _fnc_action = {
         switch (_gesture) do {
             case "": {_baseGestures};
             case "-": {[]};
-            default {[_gesture]};
+            default {[_gesture, _baseGestures] call _fnc_gestures};
         },
         _message,
         if (_script == "") then {{}} else {compile ([_script] call _fnc_stripComments)},

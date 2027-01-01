@@ -12,4 +12,9 @@ class GVAR(presets) {
         displayName = CSTRING(preset_Simple);
         items[] = {{"a", "Advance"}, {"a", "FollowMe"}, {"a", "EnemySpotted"}, {"a", "TakeCover"}, {"a", "Hold"}, {"a", "Rally"}, {"a", "Negative"}, {"a", "Affirmative"}};
     };
+    // Same signals in the same order as the gesture menu of SOG Prairie Fire (module "Wheel Menu: Gesture - Standard")
+    class Sog {
+        displayName = CSTRING(preset_Sog);
+        items[] = {{"a", "SogRegroup"}, {"a", "SogAttack"}, {"a", "SogMoveRight"}, {"a", "SogEnemySpotted"}, {"a", "SogTrap"}, {"a", "SogFreeze"}, {"a", "SogGetDown"}, {"a", "SogMoveOut"}, {"a", "SogMoveLeft"}, {"a", "SogCover"}};
+    };
 };

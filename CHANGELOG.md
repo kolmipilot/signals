@@ -11,6 +11,7 @@
 - Own actions with any gesture or animation, an own script and icons from the mission or other mods.
 - Actions can be placed directly in the main ring, next to submenus. A wheel without submenus has a single ring with bigger slices.
 - *Simple* wheel with 8 signals.
+- **SOG Prairie Fire support** (requires the DLC): a wheel like the gesture menu of SOG, and all its 16 hand signals with their icons for own wheels. Without the DLC similar gestures and icons are used.
 - 41 universal icons for own wheels, e.g. vehicles, radio, ammo and arrows.
 
 ## 1.2.0

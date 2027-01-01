@@ -24,6 +24,11 @@ const name = (body) => {
     return strings[key];
 };
 const icon = (body) => body.match(/img\\(\w+)\.paa/)[1];
+/** Icons of a DLC stay in the DLC: the code has their path, the editor shows the fallback icon of the mod */
+const signalIcon = (body) => {
+    const path = body.match(/^\s*icon = "([^"]+)";/m)?.[1];
+    return path ? { icon: path, standIn: body.match(/fallbackIcon = QPATHTOF\(img\\(\w+)\.paa/)[1] } : { icon: icon(body) };
+};
 const list = (body, key) => [...(body.match(new RegExp(`${key}\\[\\] = \\{(.*?)\\};`, 's'))?.[1] ?? '').matchAll(/"([^"]*)"/g)].map((m) => m[1]);
 const classes = (text) => [...text.matchAll(/^    class (\w+) \{\n([\s\S]*?)^    \};/gm)].map(([, id, body]) => ({ id, body }));
 
@@ -34,7 +39,7 @@ const categories = classes(config.slice(0, split)).map(({ id, body }) => ({
     id, name: name(body), icon: icon(body), signals: list(body, 'signals'),
     format: strings[body.match(/messageFormat = CSTRING\((\w+)\)/)?.[1]] ?? { en: '%1', pl: '%1' },
 }));
-const signals = classes(config.slice(split)).map(({ id, body }) => ({ id, name: name(body), icon: icon(body), gestures: list(body, 'gestures') }));
+const signals = classes(config.slice(split)).map(({ id, body }) => ({ id, name: name(body), ...signalIcon(body), gestures: list(body, 'gestures') }));
 const presets = classes(read('CfgPresets.hpp')).map(({ id, body }) => ({
     id, name: name(body),
     items: JSON.parse(body.match(/items\[\] = (.*);/)[1].replace(/\{/g, '[').replace(/\}/g, ']')),
@@ -50,7 +55,7 @@ const queue = [...icons];
 await Promise.all(Array.from({ length: 6 }, async () => {
     for (let n = queue.shift(); n; n = queue.shift()) await run('hemtt', ['utils', 'paa', 'convert', resolve(mod, 'img', `${n}.paa`), resolve(out, `${n}.png`)]);
 }));
-for (const x of [...signals, ...categories]) if (!icons.includes(x.icon)) throw new Error(`No icon ${x.icon}`);
+for (const x of [...signals, ...categories]) if (!icons.includes(x.standIn ?? x.icon)) throw new Error(`No icon ${x.standIn ?? x.icon}`);
 
 writeFileSync(resolve(web, 'src/data.json'), JSON.stringify({ categories, signals, presets, icons }, null, 1) + '\n');
 console.log(`${categories.length} categories, ${signals.length} signals, ${presets.length} presets, ${icons.length} icons`);

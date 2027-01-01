@@ -145,6 +145,36 @@
     "en": "%1",
     "pl": "%1"
    }
+  },
+  {
+   "id": "Sog",
+   "name": {
+    "en": "SOG Prairie Fire",
+    "pl": "SOG Prairie Fire"
+   },
+   "icon": "IconStar",
+   "signals": [
+    "SogRegroup",
+    "SogAttack",
+    "SogMoveRight",
+    "SogEnemySpotted",
+    "SogTrap",
+    "SogFreeze",
+    "SogGetDown",
+    "SogMoveOut",
+    "SogMoveLeft",
+    "SogCover",
+    "SogObserve",
+    "SogLine",
+    "SogColumn",
+    "SogDoubleTime",
+    "SogOK",
+    "SogNo"
+   ],
+   "format": {
+    "en": "%1",
+    "pl": "%1"
+   }
   }
  ],
  "signals": [
@@ -626,6 +656,198 @@
    },
    "icon": "NumberZero",
    "gestures": []
+  },
+  {
+   "id": "SogRegroup",
+   "name": {
+    "en": "Regroup",
+    "pl": "Zbiórka"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_002_ca.paa",
+   "standIn": "SignalRally",
+   "gestures": [
+    "vn_handsignal_regroup"
+   ]
+  },
+  {
+   "id": "SogAttack",
+   "name": {
+    "en": "Attack!",
+    "pl": "Atak!"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_003_ca.paa",
+   "standIn": "SignalAttack",
+   "gestures": [
+    "vn_handsignal_attack"
+   ]
+  },
+  {
+   "id": "SogMoveRight",
+   "name": {
+    "en": "Move right",
+    "pl": "W prawo"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_004_ca.paa",
+   "standIn": "MoveRight",
+   "gestures": [
+    "vn_handsignal_move_right"
+   ]
+  },
+  {
+   "id": "SogEnemySpotted",
+   "name": {
+    "en": "Enemy spotted!",
+    "pl": "Widzę wroga!"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_005_ca.paa",
+   "standIn": "SignalEnemySpotted",
+   "gestures": [
+    "vn_handsignal_spotted"
+   ]
+  },
+  {
+   "id": "SogTrap",
+   "name": {
+    "en": "Trap!",
+    "pl": "Pułapka!"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_010_ca.paa",
+   "standIn": "IconMine",
+   "gestures": [
+    "vn_handsignal_trap"
+   ]
+  },
+  {
+   "id": "SogFreeze",
+   "name": {
+    "en": "Freeze",
+    "pl": "Bez ruchu"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_001_ca.paa",
+   "standIn": "SignalFreeze",
+   "gestures": [
+    "vn_handsignal_freeze"
+   ]
+  },
+  {
+   "id": "SogGetDown",
+   "name": {
+    "en": "Get down",
+    "pl": "Padnij"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_006_ca.paa",
+   "standIn": "IconArrowDown",
+   "gestures": [
+    "vn_handsignal_down"
+   ]
+  },
+  {
+   "id": "SogMoveOut",
+   "name": {
+    "en": "Move out",
+    "pl": "Ruszamy"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_016_ca.paa",
+   "standIn": "MoveAdvance",
+   "gestures": [
+    "vn_handsignal_move_out"
+   ]
+  },
+  {
+   "id": "SogMoveLeft",
+   "name": {
+    "en": "Move left",
+    "pl": "W lewo"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_008_ca.paa",
+   "standIn": "MoveLeft",
+   "gestures": [
+    "vn_handsignal_move_left"
+   ]
+  },
+  {
+   "id": "SogCover",
+   "name": {
+    "en": "Cover",
+    "pl": "Kryć się"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_009_ca.paa",
+   "standIn": "SignalTakeCover",
+   "gestures": [
+    "vn_handsignal_cover"
+   ]
+  },
+  {
+   "id": "SogObserve",
+   "name": {
+    "en": "Observe",
+    "pl": "Obserwuj"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_007_ca.paa",
+   "standIn": "SignalLook",
+   "gestures": [
+    "vn_handsignal_observe"
+   ]
+  },
+  {
+   "id": "SogLine",
+   "name": {
+    "en": "Form: Line",
+    "pl": "Szyk: Tyraliera"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_011_ca.paa",
+   "standIn": "FormationLine",
+   "gestures": [
+    "vn_handsignal_line"
+   ]
+  },
+  {
+   "id": "SogColumn",
+   "name": {
+    "en": "Form: Column",
+    "pl": "Szyk: Kolumna"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_012_ca.paa",
+   "standIn": "FormationColumn",
+   "gestures": [
+    "vn_handsignal_column"
+   ]
+  },
+  {
+   "id": "SogDoubleTime",
+   "name": {
+    "en": "Double-time",
+    "pl": "Biegiem"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_013_ca.paa",
+   "standIn": "IconArrowUp",
+   "gestures": [
+    "vn_handsignal_double"
+   ]
+  },
+  {
+   "id": "SogOK",
+   "name": {
+    "en": "OK",
+    "pl": "OK"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_014_ca.paa",
+   "standIn": "ReplyAffirmative",
+   "gestures": [
+    "vn_handsignal_ok"
+   ]
+  },
+  {
+   "id": "SogNo",
+   "name": {
+    "en": "No",
+    "pl": "Nie"
+   },
+   "icon": "vn\\ui_f_vietnam\\ui\\wheelmenu\\img\\handsignals\\ui_wm_selector_hand_015_ca.paa",
+   "standIn": "ReplyNegative",
+   "gestures": [
+    "vn_handsignal_no"
+   ]
   }
  ],
  "presets": [
@@ -704,6 +926,55 @@
     [
      "a",
      "Affirmative"
+    ]
+   ]
+  },
+  {
+   "id": "Sog",
+   "name": {
+    "en": "SOG Prairie Fire (10 signals, SOG required)",
+    "pl": "SOG Prairie Fire (10 sygnałów, wymaga SOG)"
+   },
+   "items": [
+    [
+     "a",
+     "SogRegroup"
+    ],
+    [
+     "a",
+     "SogAttack"
+    ],
+    [
+     "a",
+     "SogMoveRight"
+    ],
+    [
+     "a",
+     "SogEnemySpotted"
+    ],
+    [
+     "a",
+     "SogTrap"
+    ],
+    [
+     "a",
+     "SogFreeze"
+    ],
+    [
+     "a",
+     "SogGetDown"
+    ],
+    [
+     "a",
+     "SogMoveOut"
+    ],
+    [
+     "a",
+     "SogMoveLeft"
+    ],
+    [
+     "a",
+     "SogCover"
     ]
    ]
   }

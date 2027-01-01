@@ -29,10 +29,13 @@ GVAR(categories) = [];
         private _config = configFile >> QGVAR(signals) >> _x;
         private _name = getText (_config >> "displayName");
 
+        // Signals of a DLC which is not loaded
+        private _prefix = ["", "fallback"] select (isText (_config >> "fallbackIcon") && {!fileExists getText (_config >> "icon")});
+
         GVAR(signals) set [_x, [
             _name,
-            getText (_config >> "icon"),
-            getArray (_config >> "gestures"),
+            getText (_config >> (_prefix + "icon")),
+            getArray (_config >> (_prefix + "gestures")),
             toUpper format [_messageFormat, _name]
         ]];
     } forEach _ids;

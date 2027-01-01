@@ -3,7 +3,8 @@ import raw from './data.json';
 export type Lang = 'en' | 'pl';
 export type Text = Record<Lang, string>;
 export interface Category { id: string; name: Text; icon: string; signals: string[]; format: Text }
-export interface Signal { id: string; name: Text; icon: string; gestures: string[] }
+/** standIn: only for signals of SOG Prairie Fire, their icon is a path into the DLC */
+export interface Signal { id: string; name: Text; icon: string; standIn?: string; gestures: string[] }
 
 export const data = raw as unknown as {
   categories: Category[]; signals: Signal[]; icons: string[];
@@ -41,7 +42,19 @@ export const iconOf = (e: Entry) => e.icon || baseIcon(e);
 
 /** A path to a .paa can not be shown in the browser */
 export const isPath = (icon: string) => /[\\/.]/.test(icon);
-export const iconUrl = (icon: string) => `${import.meta.env.BASE_URL}icons/${data.icons.includes(icon) ? icon : FALLBACK_ICON}.png`;
+export const sogSignals = data.signals.filter((s) => s.standIn);
+const sogIcons = new Map(sogSignals.map((s) => [s.icon, s.standIn!]));
+export const iconUrl = (icon: string) => {
+  const name = sogIcons.get(icon) ?? icon;
+  return `${import.meta.env.BASE_URL}icons/${data.icons.includes(name) ? name : FALLBACK_ICON}.png`;
+};
+export const isSogIcon = (icon: string) => sogIcons.has(icon) || /^\\?vn[\\/]/i.test(icon);
+/** Typed by the user, not picked from the list */
+export const isOwnPath = (icon: string) => isPath(icon) && !sogIcons.has(icon);
+
+/** Needs SOG Prairie Fire to look as intended */
+export const usesSog = (e: Entry): boolean => isSogIcon(iconOf(e))
+  || (e.kind === 'm' ? e.children.some(usesSog) : /^vn_/i.test(e.gesture || (signalById.get(e.signal)?.gestures[0] ?? '')));
 
 /** What the others see, same rules as fnc_buildWheel.sqf */
 export const messageOf = (a: Action, lang: Lang) => {

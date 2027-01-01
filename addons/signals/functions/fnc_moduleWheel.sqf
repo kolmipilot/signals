@@ -27,9 +27,18 @@ if (_wheel == "Custom") then {
 
 private _error = [_wheel] call FUNC(setWheel);
 
+private _text = if (_error != "") then {
+    format ["%1 %2", LLSTRING(error_prefix), _error]
+} else {
+    // The wheel works without the DLC, but with other gestures and icons
+    private _needsSog = _wheel == "Sog" || {"""Sog" in _wheel} || {"vn_handsignal_" in _wheel} || {"ui_wm_selector_hand_" in _wheel};
+    private _hasSog = isText (configFile >> "CfgMovesBasic" >> "ManActions" >> "vn_handsignal_freeze");
+    ["", LLSTRING(warning_sog)] select (_needsSog && {!_hasSog})
+};
+
 // Only for those who can fix it
-if (_error != "" && {hasInterface} && {is3DENPreview || {serverCommandAvailable "#kick"}}) then {
+if (_text != "" && {hasInterface} && {is3DENPreview || {serverCommandAvailable "#kick"}}) then {
     [{!isNull findDisplay 46}, {
-        systemChat format ["%1 %2", LLSTRING(error_prefix), _this];
-    }, _error] call CBA_fnc_waitUntilAndExecute;
+        systemChat _this;
+    }, _text] call CBA_fnc_waitUntilAndExecute;
 };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CodeError, decode, encode, readItems } from './code';
-import { type Entry, type Wheel, data, messageOf, newAction, newMenu, problems } from './model';
+import { type Entry, type Wheel, data, iconUrl, messageOf, newAction, newMenu, problems, sogSignals, usesSog } from './model';
 
 const plain = (w: Wheel) => JSON.parse(JSON.stringify(w, (k, v) => (k === 'uid' ? undefined : v)));
 const wheel = (...items: Entry[]): Wheel => ({ name: 'Test', items });
@@ -41,4 +41,15 @@ it('shows the same message as the mod', () => {
   expect(messageOf(newAction('Hold'), 'en')).toBe('HOLD');
   expect(messageOf(newAction('Hold', { message: '-' }), 'en')).toBe('');
   expect(messageOf(newAction('Hold', { name: 'Stój' }), 'pl')).toBe('STÓJ');
+});
+
+it('marks what needs SOG', () => {
+  expect(sogSignals).toHaveLength(16);
+  const marked = Object.fromEntries(data.presets.map((p) => [p.id, readItems(p.items).some(usesSog)]));
+  expect(marked).toEqual({ Default: false, Simple: false, Sog: true });
+  expect(usesSog(newAction('Hold', { gesture: 'vn_handsignal_ok' }))).toBe(true);
+  expect(usesSog(newAction('Hold', { icon: sogSignals[0].icon }))).toBe(true);
+  expect(usesSog(newMenu('', [newAction('SogOK')], { name: 'A' }))).toBe(true);
+  expect(usesSog(newAction('SogOK', { icon: 'IconCar', gesture: '-' }))).toBe(false);
+  for (const s of sogSignals) expect(iconUrl(s.icon)).toContain(`/${s.standIn}.png`);
 });

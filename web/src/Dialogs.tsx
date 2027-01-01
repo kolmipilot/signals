@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { CodeError, decode } from './code';
 import { type Strings, iconNames } from './i18n';
-import { type Lang, type Wheel, data, iconUrl, signalById } from './model';
+import { type Lang, type Wheel, data, iconUrl, signalById, sogSignals } from './model';
 
 export function Dialog({ title, help, onClose, children, footer }: { title: string; help?: string; onClose(): void; children: ReactNode; footer?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -41,7 +41,8 @@ export function SignalPicker({ t, lang, multiple, room, onPick, onClose }: {
       <div className="scroll">
         {groups.map(({ c, signals }) => (
           <section key={c.id}>
-            <h3>{c.name[lang]}</h3>
+            <h3>{c.name[lang]}{signals[0].standIn && <> <b className="sog">{t.sogRequired}</b></>}</h3>
+            {signals[0].standIn && <p className="muted">{t.sogIcons}</p>}
             <div className="tiles">
               {signals.map((s) => (
                 <button key={s.id} className="tile" disabled={full} onClick={() => pick(s.id)}>
@@ -67,6 +68,7 @@ export function IconPicker({ t, lang, current, onPick, onClose }: { t: Strings; 
     { title: t.iconsUniversal, icons: data.icons.filter((i) => i.startsWith('Icon')) },
     { title: t.iconsSignals, icons: data.icons.filter((i) => !/^(Icon|Category)/.test(i)) },
     { title: t.iconsCategories, icons: data.icons.filter((i) => i.startsWith('Category')) },
+    { title: 'SOG Prairie Fire', sog: true, icons: sogSignals.map((s) => s.icon) },
   ].map((g) => ({ ...g, icons: g.icons.filter((i) => match(query, ...words(i))) })).filter((g) => g.icons.length);
   return (
     <Dialog title={t.iconTitle} onClose={onClose} footer={<button onClick={onClose}>{t.close}</button>}>
@@ -74,7 +76,8 @@ export function IconPicker({ t, lang, current, onPick, onClose }: { t: Strings; 
       <div className="scroll">
         {groups.map((g) => (
           <section key={g.title}>
-            <h3>{g.title}</h3>
+            <h3>{g.title}{g.sog && <> <b className="sog">{t.sogRequired}</b></>}</h3>
+            {g.sog && <p className="muted">{t.sogIcons}</p>}
             <div className="tiles small">
               {g.icons.map((i) => (
                 <button key={i} className={`tile${i === current ? ' current' : ''}`} onClick={() => { onPick(i); onClose(); }}>
