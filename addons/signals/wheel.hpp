@@ -17,3 +17,6 @@
 
 // Displays can not be stored in the mission namespace
 #define WHEEL_DISPLAY (uiNamespace getVariable [QGVAR(wheelDisplay), displayNull])
+
+// Single ring, used without submenus
+#define RADIUS_SINGLE_ICON 0.63

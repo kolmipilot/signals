@@ -2,39 +2,53 @@
 #include "../wheel.hpp"
 /*
  * Author: kolmipilot
- * Highlights a signal of the open category and shows its name in the center.
+ * Highlights a slice and shows its name in the center.
  *
  * Arguments:
- * 0: Signal id, "" for none <STRING>
+ * 0: Ring, 0: main, 1: open submenu, -1: none <NUMBER>
+ * 1: Slice <NUMBER>
  *
  * Return Value:
  * None
  *
  * Example:
- * ["Wedge"] call kolmi_signals_fnc_selectSignal;
+ * [1, 0] call kolmi_signals_fnc_selectSignal;
  *
  * Public: No
  */
 
-params ["_id"];
+params ["_ring", "_index"];
 
 private _display = WHEEL_DISPLAY;
-GVAR(wheelSelection) = _id;
-GVAR(categories) select GVAR(wheelCategory) params ["", "_categoryName", "", "_ids"];
+GVAR(wheelSlice) = [_ring, _index];
 
-private _selected = _ids find _id;
+private _open = if (GVAR(wheelSingle)) then {["", "", [], ""]} else {GVAR(wheel) select GVAR(wheelCategory)};
+private _id = switch (_ring) do {
+    case 0: {GVAR(wheel) select _index select 3};
+    case 1: {_open select 2 select _index};
+    default {""};
+};
+GVAR(wheelSelection) = _id;
+
 private _highlight = +GVAR(wheelColor);
 _highlight set [3, 0.95];
-{
-    _x params ["_slice", "_icon"];
-    private _active = _forEachIndex == _selected;
+private _fnc_highlight = {
+    params ["_controls", "_active"];
+    _controls params ["_slice", "_icon"];
     _slice ctrlSetTextColor ([COLOR_SLICE, _highlight] select _active);
     _icon ctrlSetTextColor ([COLOR_ICON_IDLE, COLOR_ICON_ACTIVE] select _active);
+};
+private _openSubmenu = [-1, GVAR(wheelCategory)] select (_open select 2 isNotEqualTo []);
+{
+    [_x, _forEachIndex == _openSubmenu || {_ring == 0 && _forEachIndex == _index}] call _fnc_highlight;
+} forEach (_display getVariable QGVAR(mainControls));
+{
+    [_x, _ring == 1 && _forEachIndex == _index] call _fnc_highlight;
 } forEach (_display getVariable QGVAR(outerControls));
 
 private _label = _display getVariable QGVAR(label);
 private _hasSelection = _id != "";
-(if (_hasSelection) then {GVAR(signals) get _id} else {[_categoryName, ""]}) params ["_name", "_icon"];
+(if (_hasSelection) then {GVAR(signals) get _id} else {[["", _open select 0] select (_openSubmenu >= 0), ""]}) params ["_name", "_icon"];
 (_display getVariable QGVAR(preview)) ctrlSetText _icon;
 
 private _textH = GVAR(wheelScale) * safeZoneH / 2 * 0.058;

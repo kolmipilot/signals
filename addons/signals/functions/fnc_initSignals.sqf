@@ -15,7 +15,7 @@
  * Public: No
  */
 
-// id -> [name, icon, gestures, message]
+// id -> [name, icon, gestures, message, own script, where it runs], the last two only for signals from buildWheel
 GVAR(signals) = createHashMap;
 // [id, name, icon, signal ids, has keybinds]
 GVAR(categories) = [];

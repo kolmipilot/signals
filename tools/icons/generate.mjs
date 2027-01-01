@@ -1,11 +1,12 @@
 // Generates the icons and wheel textures of addons/signals/img.
 //
-//   node tools/icons/generate.mjs [--keep-png <folder>] [--only <text in the name>]
+//   node tools/icons/generate.mjs [--keep-png <folder>] [--only <regex for the name>]
 //
 // Needs Node, HEMTT in PATH and Microsoft Edge or Chrome (used headless as the SVG renderer).
 //   src/*.png    hand-made icons, only get a light outline so dark arrows stay readable on dark UI
 //   SIGNALS      icons drawn here
 //   CATEGORIES   flat glyphs for the inner ring of the wheel
+//   ICONS        universal glyphs for own wheels (Eden module, web editor)
 //   wheel/*      one texture per ring slice, ctrlSetAngle skews pictures on non-square UI grids
 
 import { execFile } from 'node:child_process';
@@ -143,28 +144,85 @@ const CATEGORIES = {
     CategoryNumbers: `<text x="128" y="170" font-family="Arial" font-weight="900" font-size="128" text-anchor="middle" fill="#fff" letter-spacing="-4">123</text>`,
 };
 
+const W = (d, extra = '') => `<path d="${d}" fill="#fff" ${extra}/>`;
+const cut = (id, body, holes) => `<mask id="${id}"><rect width="256" height="256" fill="#fff"/>${holes}</mask><g mask="url(#${id})">${body}</g>`;
+const hole = (d) => `<path d="${d}" fill="#000"/>`, holeLine = (d, w = 12) => `<path d="${d}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dot = (x, y, r, c = '#fff') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const wheels = (...xs) => xs.map((x) => dot(x, 184, 30, '#000')).join('');
+const tires = (...xs) => xs.map((x) => dot(x, 184, 21)).join('');
+const arrowUp = line('M128 222V44M58 112l70-70 70 70', 28);
+const ICONS = {
+    IconArrowUp: arrowUp,
+    IconArrowRight: `<g transform="rotate(90 128 128)">${arrowUp}</g>`,
+    IconArrowDown: `<g transform="rotate(180 128 128)">${arrowUp}</g>`,
+    IconArrowLeft: `<g transform="rotate(270 128 128)">${arrowUp}</g>`,
+    IconCheck: line('M40 136l60 60L216 64', 32),
+    IconCross: line('M56 56l144 144M200 56L56 200', 32),
+    IconQuestion: line('M80 88c0-64 100-64 100 0 0 40-52 40-52 82', 28) + dot(128, 216, 18),
+    IconWarning: cut('m', W('M128 24L240 222H16z', 'stroke="#fff" stroke-width="16" stroke-linejoin="round"'), holeLine('M128 92v58', 22) + dot(128, 188, 13, '#000')),
+    IconStop: cut('m', W('M84 22h88l62 62v88l-62 62H84l-62-62V84z'), holeLine('M76 128h104', 30)),
+    IconStar: W('M128 20l33 70 77 10-56 53 14 77-68-38-68 38 14-77-56-53 77-10z'),
+    IconFlag: line('M60 26v206', 18) + W('M70 34c40-20 70 24 142 2v98c-72 22-102-22-142-2z'),
+    IconPin: cut('m', W('M128 240C84 180 50 146 50 100a78 78 0 01156 0c0 46-34 80-78 140z'), dot(128, 100, 30, '#000')),
+    IconEye: cut('m', W('M12 128c52-88 180-88 232 0-52 88-180 88-232 0z'), dot(128, 128, 46, '#000')) + dot(128, 128, 24),
+    IconBinoculars: cut('m', W('M50 50h48v36h60V50h48l34 118a44 44 0 01-88 16v-36h-48v36a44 44 0 01-88-16z'), dot(60, 172, 24, '#000') + dot(196, 172, 24, '#000')),
+    IconClock: `<circle cx="128" cy="128" r="98" fill="none" stroke="#fff" stroke-width="22"/>${line('M128 72v60l42 26')}`,
+    IconGroup: dot(128, 76, 34) + W('M66 212v-36c0-70 124-70 124 0v36z') + dot(48, 104, 24) + dot(208, 104, 24) + W('M8 204v-30c0-34 26-44 44-40-6 20-4 46-4 70zM248 204v-30c0-34-26-44-44-40 6 20 4 46 4 70z'),
+    IconRadio: cut('m', W('M76 92h108c8 0 14 6 14 14v122c0 8-6 14-14 14H76c-8 0-14-6-14-14V106c0-8 6-14 14-14z'), hole('M86 116h88v34H86z') + holeLine('M90 176h80M90 198h80M90 220h80', 10)) + line('M92 92V16', 18) + W('M146 70h32v26h-32z'),
+    IconChat: cut('m', W('M44 34h168c14 0 24 10 24 24v92c0 14-10 24-24 24h-84l-60 54v-54H44c-14 0-24-10-24-24V58c0-14 10-24 24-24z'), dot(80, 104, 13, '#000') + dot(128, 104, 13, '#000') + dot(176, 104, 13, '#000')),
+    IconMedical: W('M92 24h72v68h68v72h-68v68H92v-68H24V92h68z'),
+    IconAmmo: [44, 104, 164].map((x) => cut(`m${x}`, W(`M${x} 232V104c0-36 14-62 24-80 10 18 24 44 24 80v128z`), holeLine(`M${x - 8} 108h64M${x - 8} 206h64`, 9))).join(''),
+    IconGrenade: cut('m', W('M62 158a66 72 0 01132 0 66 72 0 01-132 0z') + W('M100 54h56v36h-56z') + line('M152 50h34c20 12 26 50 30 84', 16) + `<circle cx="72" cy="58" r="22" fill="none" stroke="#fff" stroke-width="12"/>`, holeLine('M60 142h136M60 180h136M128 96v134M100 92h56', 9)),
+    IconMine: cut('m', W('M24 168h208v34c0 8-6 14-14 14H38c-8 0-14-6-14-14z') + W('M56 160c0-52 144-52 144 0z') + W('M106 88h44v28h-44z'), holeLine('M20 184h216', 9)) + line('M128 66V34M84 78L66 52M172 78l18-26', 14),
+    IconFire: cut('m', W('M134 14c10 50 74 74 74 142 0 48-36 86-80 86s-80-34-80-82c0-36 22-56 36-86 10 14 16 24 18 38 24-24 36-60 32-98z'), hole('M130 232c-26 0-44-18-44-42 0-26 26-38 38-66 20 22 50 38 50 66 0 24-18 42-44 42z')),
+    IconHouse: cut('m', W('M128 24L244 126h-32v106H44V126H12z'), hole('M106 232v-66h44v66z')),
+    IconDoor: cut('m', W('M62 18h132v220H62z'), dot(168, 132, 12, '#000') + holeLine('M88 46h80v52H88z', 9)) ,
+    IconKey: `<circle cx="76" cy="128" r="42" fill="none" stroke="#fff" stroke-width="26"/>${line('M122 128h110M222 132v40M182 132v30', 24)}`,
+    IconWrench: W('M234 70a60 60 0 01-82 62l-84 90a26 26 0 01-38-36l90-84a60 60 0 0162-82l-34 36 8 42 42 8z', 'transform="translate(0 6)"'),
+    IconFuel: cut('m', W('M40 30h112v202H40z'), hole('M62 54h68v54H62z')) + line('M160 130h16c26 0 8 64 32 64s18-30 18-56V88l-34-36', 15) + line('M28 232h136', 16),
+    IconGear: cut('m', [0, 45, 90, 135].map((a) => `<rect x="104" y="14" width="48" height="228" rx="10" fill="#fff" transform="rotate(${a} 128 128)"/>`).join('') + dot(128, 128, 84), dot(128, 128, 38, '#000')),
+    IconLock: cut('m', W('M48 112h160v124H48z'), dot(128, 164, 17, '#000') + holeLine('M128 166v34', 14)) + line('M82 112V80c0-62 92-62 92 0v32', 24),
+    IconCar: cut('m', W('M14 186v-44c0-14 10-20 24-22l26-4 34-46c6-8 12-10 22-10h46c12 0 18 4 24 12l32 44c20 4 24 12 24 30v40z'), hole('M84 116l24-34h16v34zM138 116V82h26l22 34z') + wheels(74, 190)) + tires(74, 190),
+    IconTruck: cut('m', W('M12 66h142v120H12zM162 92h42l40 46v48h-82z'), hole('M178 108h20l22 28h-42z') + holeLine('M58 62v92M106 62v92', 8) + wheels(58, 200)) + tires(58, 200),
+    IconTank: cut('m', W('M84 76h72c10 0 16 6 20 14l6 22H62l6-22c2-8 8-14 16-14z') + W('M172 84h78v14h-78z') + W('M22 120h206l16 26H10z') + W('M10 154h234c6 34-16 54-40 54H52c-26 0-46-20-42-54z'), [56, 104, 152, 200].map((x) => dot(x, 181, 15, '#000')).join('')),
+    IconHelicopter: cut('m', W('M66 92h72c48 0 84 30 84 62 0 20-14 28-34 28H112c-22 0-36-22-46-44L16 118V78h18l10 22h22z'), hole('M154 108c24 4 42 18 48 34h-48z')) + line('M52 54h180M140 54v40M96 214h122M124 184v28M184 184v28', 14),
+    IconPlane: W('M128 12c12 0 18 16 18 36v44l92 58v24l-92-28v50l28 22v20l-46-14-46 14v-20l28-22v-50l-92 28v-24l92-58V48c0-20 6-36 18-36z'),
+    IconDrone: [[54, 62], [202, 62], [54, 194], [202, 194]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="34" fill="none" stroke="#fff" stroke-width="13"/>`).join('') + line('M54 62l148 132M202 62L54 194', 16) + W('M94 98h68v60H94z'),
+    IconBoat: W('M16 150h224l-34 60H52z') + W('M76 138l14-52h62l34 52z') + line('M112 82V40M16 232c20-12 36-12 56 0s36 12 56 0 36-12 56 0 36 12 56 0', 13),
+    IconParachute: W('M16 124C16 0 240 0 240 124c-20-18-50-18-66 0-20-18-72-18-92 0-16-18-46-18-66 0z') + line('M20 128l104 88M236 128l-104 88M84 130l42 84M172 130l-42 84', 8) + W('M110 206h36v34h-36z'),
+    IconLight: cut('m', W('M98 196h60v44H98z') + W('M128 20a78 78 0 0178 78c0 42-36 54-44 88H94c-8-34-44-46-44-88a78 78 0 0178-78z'), holeLine('M94 196h68M94 218h68', 8)),
+    IconSkull: cut('m', W('M128 20c62 0 100 40 100 90 0 36-18 58-42 68v54H70v-54c-24-10-42-32-42-68 0-50 38-90 100-90z'), dot(90, 118, 25, '#000') + dot(166, 118, 25, '#000') + hole('M128 142l15 30h-30z') + holeLine('M106 206v30M150 206v30M128 206v30', 8)),
+    IconWheel: `<circle cx="128" cy="128" r="104" fill="none" stroke="#fff" stroke-width="18"/><circle cx="128" cy="128" r="38" fill="none" stroke="#fff" stroke-width="16"/>${[22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map((a) => `<g transform="rotate(${a} 128 128)">${line('M128 86V32', 12)}</g>`).join('')}`,
+};
+
 // ---------------------------------------------------------------- wheel textures
 // Keep the radii in sync with addons/signals/wheel.hpp
 const R = { center: 0.19, innerMin: 0.21, innerMax: 0.47, outerMin: 0.49, outerMax: 0.985 };
 const sector = (size, count, index, rMin, rMax) => {
-    const c = size / 2, gap = size * 0.0035, a = Math.PI / count;
+    const c = size / 2;
+    const gradient = `<radialGradient id="g" gradientUnits="userSpaceOnUse" cx="${c}" cy="${c}" r="${rMax * c}">
+      <stop offset="${rMin / rMax}" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff"/></radialGradient>`;
+    if (count === 1) return `${gradient}<circle cx="${c}" cy="${c}" r="${(rMin + rMax) / 2 * c}" fill="none" stroke="url(#g)" stroke-width="${(rMax - rMin) * c}"/>`;
+    const gap = size * 0.0035, a = Math.PI / count;
     const p = (r, s) => { // constant-width gap between neighbours
         const t = a - Math.asin(gap / (r * c));
         return `${c + s * r * c * Math.sin(t)} ${c - r * c * Math.cos(t)}`;
     };
     const big = a * 2 > Math.PI ? 1 : 0;
     const d = `M${p(rMin, -1)}L${p(rMax, -1)}A${rMax * c} ${rMax * c} 0 ${big} 1 ${p(rMax, 1)}L${p(rMin, 1)}A${rMin * c} ${rMin * c} 0 ${big} 0 ${p(rMin, -1)}z`;
-    return `<radialGradient id="g" gradientUnits="userSpaceOnUse" cx="${c}" cy="${c}" r="${rMax * c}">
-      <stop offset="${rMin / rMax}" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff"/></radialGradient>
+    return `${gradient}
       <path d="${d}" fill="url(#g)" transform="rotate(${index * 360 / count} ${c} ${c})"/>`;
 };
-const rim = [R.center + 0.01, R.innerMax + 0.01, 0.992].map((r) => `<circle cx="512" cy="512" r="${r * 512}" fill="none" stroke="#fff" stroke-width="5"/>`).join('');
-const WHEEL = { 'wheel/rim': [1024, rim], 'wheel/center': [256, `<circle cx="128" cy="128" r="126" fill="#fff"/>`] };
+const rim = (...radii) => radii.map((r) => `<circle cx="512" cy="512" r="${r * 512}" fill="none" stroke="#fff" stroke-width="5"/>`).join('');
+const WHEEL = { 'wheel/rim': [1024, rim(R.center + 0.01, R.innerMax + 0.01, 0.992)], 'wheel/rimInner': [1024, rim(R.center + 0.01, R.innerMax + 0.01)], 'wheel/rimSingle': [1024, rim(R.center + 0.01, 0.992)], 'wheel/center': [256, `<circle cx="128" cy="128" r="126" fill="#fff"/>`] };
 const ring = (name, count, rMin, rMax) => {
     for (let i = 0; i < count; i++) WHEEL[`wheel/${name}${count}_${i}`] = [1024, sector(1024, count, i, rMin, rMax)];
 };
-ring('inner', 7, R.innerMin, R.innerMax);
-for (const n of [4, 6, 8, 10]) ring('outer', n, R.outerMin, R.outerMax);
+for (let n = 1; n <= 10; n++) {
+    ring('inner', n, R.innerMin, R.innerMax);
+    ring('outer', n, R.outerMin, R.outerMax);
+    ring('full', n, R.innerMin, R.outerMax); // single ring, without submenus
+}
 
 // ---------------------------------------------------------------- render
 const halo = `<filter id="halo" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -182,11 +240,11 @@ for (const f of readdirSync(join(here, 'src')).filter((f) => f.endsWith('.png'))
     jobs[f.slice(0, -4)] = [256, outlined(`${grey}<image width="256" height="256" href="data:image/png;base64,${data}"${tint}/>`)];
 }
 for (const [n, b] of Object.entries(SIGNALS)) jobs[n] = [256, outlined(b)];
-for (const [n, b] of Object.entries(CATEGORIES)) jobs[n] = [256, svg(256, b)];
+for (const [n, b] of Object.entries({ ...CATEGORIES, ...ICONS })) jobs[n] = [256, svg(256, b)];
 for (const [n, [s, b]] of Object.entries(WHEEL)) jobs[n] = [s, svg(s, b)];
 
 const onlyArg = process.argv.indexOf('--only');
-const queue = Object.entries(jobs).filter(([name]) => onlyArg < 0 || name.includes(process.argv[onlyArg + 1]));
+const queue = Object.entries(jobs).filter(([name]) => onlyArg < 0 || new RegExp(process.argv[onlyArg + 1]).test(name));
 for (const dir of [tmp, pngDir, imgDir]) mkdirSync(join(dir, 'wheel'), { recursive: true });
 const worker = async (id) => {
     for (let job = queue.shift(); job; job = queue.shift()) {

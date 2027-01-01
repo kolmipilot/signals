@@ -1,7 +1,8 @@
 // Single source of truth for all signals: the wheel, the ACE menu, the keybinds and the messages are built from this.
 //
 // A category is one slice of the inner ring, its signals[] are the slices of the outer ring, clockwise from the top.
-// The textures exist for 7 categories. The outer ring supports 4, 6, 8 or 10 signals, more sizes need another set of outer textures (tools/icons/generate.mjs).
+// A ring can have 1 to 10 slices, there is a set of textures for every size (tools/icons/generate.mjs).
+// Which categories are on the wheel is set in CfgPresets.hpp or by the Eden module.
 // keybinds = 1 registers a (by default unbound) CBA keybind for every signal of the category.
 // gestures[]: one is picked at random. "ace_gestures_..." are the ACE ones, everything else is vanilla.
 
