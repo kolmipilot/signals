@@ -2,7 +2,7 @@ import type { Lang, Problem } from './model';
 
 const en = {
   title: 'Signal wheel editor', subtitle: "for the Arma 3 mod kolmipilot's hand signals",
-  startFrom: 'Start from', empty: 'Empty wheel', import: 'Load code', undo: 'Undo', redo: 'Redo',
+  startFrom: 'Start from', empty: 'Empty wheel', import: 'Import copied code', undo: 'Undo', redo: 'Redo',
   structure: 'Menu', mainMenu: 'Main menu', addAction: 'Action', addMenu: 'Submenu', addHere: 'Add to this submenu',
   dragHint: 'Drag to change the order, also on the wheel.',
   nothing: 'Nothing here yet. Add an action or a submenu.',
@@ -20,7 +20,7 @@ const en = {
   wheelName: 'Wheel name', wheelNamePlaceholder: 'My wheel',
   pickTitle: 'Add signals', pickOne: 'Choose a signal', pickHelp: 'Click to add, you can pick several.', iconTitle: 'Choose an icon', search: 'Search',
   iconsUniversal: 'Universal', iconsSignals: 'Signals', iconsCategories: 'Categories', noResults: 'Nothing found.',
-  close: 'Close', done: 'Done', cancel: 'Cancel', load: 'Load', importTitle: 'Load code', importHelp: 'Paste a code from here or from the module to keep editing it.',
+  close: 'Close', done: 'Done', cancel: 'Cancel', load: 'Import', importTitle: 'Import copied code', importHelp: 'Paste a code from here or from the module to keep editing it.',
   errFormat: 'This code is damaged or incomplete.', errVersion: 'This code was made for a newer version of the editor. Reload the page.',
   replaceConfirm: 'This replaces your current wheel. You can undo it.', full: 'Full, 10 is the limit', newMenu: 'New menu', newAction: 'New action',
   language: 'Language', previewHint: 'Hover to try it out, click to edit.', emptyRing: 'Add actions', source: 'Source code',
@@ -30,7 +30,7 @@ const en = {
 };
 const pl: typeof en = {
   title: 'Edytor koła sygnałów', subtitle: "do moda Arma 3 kolmipilot's hand signals",
-  startFrom: 'Zacznij od', empty: 'Puste koło', import: 'Wczytaj kod', undo: 'Cofnij', redo: 'Ponów',
+  startFrom: 'Zacznij od', empty: 'Puste koło', import: 'Importuj skopiowany kod', undo: 'Cofnij', redo: 'Ponów',
   structure: 'Menu', mainMenu: 'Menu główne', addAction: 'Akcja', addMenu: 'Podmenu', addHere: 'Dodaj do tego podmenu',
   dragHint: 'Przeciągnij, aby zmienić kolejność, także na kole.',
   nothing: 'Jeszcze nic tu nie ma. Dodaj akcję albo podmenu.',
@@ -48,7 +48,7 @@ const pl: typeof en = {
   wheelName: 'Nazwa koła', wheelNamePlaceholder: 'Moje koło',
   pickTitle: 'Dodaj sygnały', pickOne: 'Wybierz sygnał', pickHelp: 'Kliknij, aby dodać. Możesz wybrać kilka.', iconTitle: 'Wybierz ikonę', search: 'Szukaj',
   iconsUniversal: 'Uniwersalne', iconsSignals: 'Sygnały', iconsCategories: 'Kategorie', noResults: 'Nic nie znaleziono.',
-  close: 'Zamknij', done: 'Gotowe', cancel: 'Anuluj', load: 'Wczytaj', importTitle: 'Wczytaj kod', importHelp: 'Wklej kod stąd albo z modułu, aby dalej go edytować.',
+  close: 'Zamknij', done: 'Gotowe', cancel: 'Anuluj', load: 'Importuj', importTitle: 'Importuj skopiowany kod', importHelp: 'Wklej kod stąd albo z modułu, aby dalej go edytować.',
   errFormat: 'Ten kod jest uszkodzony lub niepełny.', errVersion: 'Ten kod powstał w nowszej wersji edytora. Odśwież stronę.',
   replaceConfirm: 'To zastąpi obecne koło. Możesz to cofnąć.', full: 'Pełne, limit to 10', newMenu: 'Nowe menu', newAction: 'Nowa akcja',
   language: 'Język', previewHint: 'Najedź, aby wypróbować, kliknij, aby edytować.', emptyRing: 'Dodaj akcje', source: 'Kod źródłowy',

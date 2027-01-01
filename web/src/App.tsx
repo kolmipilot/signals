@@ -230,6 +230,7 @@ export function App() {
           <h2>{t.code}</h2>
           <label className="inline"><span>{t.wheelName}</span>
             <input value={wheel.name} maxLength={40} placeholder={t.wheelNamePlaceholder} onChange={(e) => change({ ...wheel, name: e.target.value }, 'name')} /></label>
+          <button onClick={() => setDialog({ kind: 'import' })}>{t.import}</button>
           <button className="primary" disabled={issues.length > 0} onClick={copy}>{copied === 'yes' ? `✓ ${t.copied}` : t.copy}</button>
         </div>
         {wheel.items.some(usesSog) && <p className="sog-note" role="status"><b className="sog">SOG</b> <strong>{t.sogTitle}</strong> {t.sogHelp} {t.sogIcons}</p>}
