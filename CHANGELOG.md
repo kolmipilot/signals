@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0
+
+**All players and the server need this version.**
+
+### Added
+
+- **Own wheels for a mission.** New Eden module *Signal Wheel* (Systems > Hand Signals) with ready-made wheels or a custom one.
+- **[Web editor](https://kolmipilot.github.io/signals/)** to build a custom wheel: drag signals and submenus into place, change names, icons, gestures and messages, then paste the code into the module.
+- Own actions with any gesture or animation, an own script and icons from the mission or other mods.
+- Actions can be placed directly in the main ring, next to submenus. A wheel without submenus has a single ring with bigger slices.
+- *Simple* wheel with 8 signals.
+- 41 universal icons for own wheels, e.g. vehicles, radio, ammo and arrows.
+
 ## 1.2.0
 
 **All players and the server need this version.** Signals are now sent over the network, older versions do not show them.

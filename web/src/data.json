@@ -1,0 +1,810 @@
+{
+ "categories": [
+  {
+   "id": "Movement",
+   "name": {
+    "en": "Movement",
+    "pl": "Ruch"
+   },
+   "icon": "CategoryMovement",
+   "signals": [
+    "Advance",
+    "FollowMe",
+    "MoveRight",
+    "Mount",
+    "MoveBackward",
+    "Dismount",
+    "MoveLeft",
+    "Rally"
+   ],
+   "format": {
+    "en": "%1",
+    "pl": "%1"
+   }
+  },
+  {
+   "id": "Combat",
+   "name": {
+    "en": "Combat",
+    "pl": "Walka"
+   },
+   "icon": "CategoryCombat",
+   "signals": [
+    "EnemySpotted",
+    "ContactRight",
+    "Engage",
+    "CeaseFire",
+    "Attack",
+    "ContactLeft"
+   ],
+   "format": {
+    "en": "%1",
+    "pl": "%1"
+   }
+  },
+  {
+   "id": "Security",
+   "name": {
+    "en": "Security",
+    "pl": "Ostrożność"
+   },
+   "icon": "CategorySecurity",
+   "signals": [
+    "Hold",
+    "Freeze",
+    "TakeCover",
+    "Silence",
+    "Disperse",
+    "Listen",
+    "Look",
+    "AllClear"
+   ],
+   "format": {
+    "en": "%1",
+    "pl": "%1"
+   }
+  },
+  {
+   "id": "Formations",
+   "name": {
+    "en": "Formations",
+    "pl": "Szyki"
+   },
+   "icon": "CategoryFormations",
+   "signals": [
+    "Wedge",
+    "EchelonR",
+    "Line",
+    "Herringbone",
+    "Column",
+    "StaggeredColumn",
+    "Vee",
+    "EchelonL"
+   ],
+   "format": {
+    "en": "%1 formation",
+    "pl": "Szyk: %1"
+   }
+  },
+  {
+   "id": "Call",
+   "name": {
+    "en": "Call Forward",
+    "pl": "Wezwij"
+   },
+   "icon": "CategoryCall",
+   "signals": [
+    "MedicForward",
+    "RTOForward",
+    "PLForward",
+    "PSgtForward"
+   ],
+   "format": {
+    "en": "%1",
+    "pl": "%1"
+   }
+  },
+  {
+   "id": "Replies",
+   "name": {
+    "en": "Replies",
+    "pl": "Odpowiedzi"
+   },
+   "icon": "CategoryReplies",
+   "signals": [
+    "Affirmative",
+    "SayAgain",
+    "Negative",
+    "Ready"
+   ],
+   "format": {
+    "en": "%1",
+    "pl": "%1"
+   }
+  },
+  {
+   "id": "Numbers",
+   "name": {
+    "en": "Numbers",
+    "pl": "Liczby"
+   },
+   "icon": "CategoryNumbers",
+   "signals": [
+    "NumberOne",
+    "NumberTwo",
+    "NumberThree",
+    "NumberFour",
+    "NumberFive",
+    "NumberSix",
+    "NumberSeven",
+    "NumberEight",
+    "NumberNine",
+    "NumberZero"
+   ],
+   "format": {
+    "en": "%1",
+    "pl": "%1"
+   }
+  }
+ ],
+ "signals": [
+  {
+   "id": "Advance",
+   "name": {
+    "en": "Advance",
+    "pl": "Naprzód"
+   },
+   "icon": "MoveAdvance",
+   "gestures": [
+    "gestureAdvance"
+   ]
+  },
+  {
+   "id": "FollowMe",
+   "name": {
+    "en": "Follow Me",
+    "pl": "Za mną"
+   },
+   "icon": "SignalFollow",
+   "gestures": [
+    "gestureFollow"
+   ]
+  },
+  {
+   "id": "MoveRight",
+   "name": {
+    "en": "Move Right",
+    "pl": "W prawo"
+   },
+   "icon": "MoveRight",
+   "gestures": [
+    "gestureGo",
+    "gestureGoB"
+   ]
+  },
+  {
+   "id": "Mount",
+   "name": {
+    "en": "Mount Up",
+    "pl": "Do pojazdu"
+   },
+   "icon": "MoveMount",
+   "gestures": [
+    "gestureUp"
+   ]
+  },
+  {
+   "id": "MoveBackward",
+   "name": {
+    "en": "Move Backward",
+    "pl": "Wycofać się"
+   },
+   "icon": "MoveBackward",
+   "gestures": [
+    "gestureGo",
+    "gestureGoB"
+   ]
+  },
+  {
+   "id": "Dismount",
+   "name": {
+    "en": "Dismount",
+    "pl": "Z pojazdu"
+   },
+   "icon": "MoveDismount",
+   "gestures": [
+    "gestureGo",
+    "gestureGoB"
+   ]
+  },
+  {
+   "id": "MoveLeft",
+   "name": {
+    "en": "Move Left",
+    "pl": "W lewo"
+   },
+   "icon": "MoveLeft",
+   "gestures": [
+    "gestureGo",
+    "gestureGoB"
+   ]
+  },
+  {
+   "id": "Rally",
+   "name": {
+    "en": "Rally",
+    "pl": "Zbiórka"
+   },
+   "icon": "SignalRally",
+   "gestures": [
+    "ace_gestures_regroup"
+   ]
+  },
+  {
+   "id": "EnemySpotted",
+   "name": {
+    "en": "Enemy Spotted",
+    "pl": "Widzę wroga"
+   },
+   "icon": "SignalEnemySpotted",
+   "gestures": [
+    "ace_gestures_point"
+   ]
+  },
+  {
+   "id": "ContactRight",
+   "name": {
+    "en": "Contact Right",
+    "pl": "Kontakt z prawej"
+   },
+   "icon": "ContactRight",
+   "gestures": [
+    "ace_gestures_point"
+   ]
+  },
+  {
+   "id": "Engage",
+   "name": {
+    "en": "Engage",
+    "pl": "Otworzyć ogień"
+   },
+   "icon": "SignalEngage",
+   "gestures": [
+    "ace_gestures_engage"
+   ]
+  },
+  {
+   "id": "CeaseFire",
+   "name": {
+    "en": "Cease Fire",
+    "pl": "Wstrzymać ogień"
+   },
+   "icon": "SignalHoldFire",
+   "gestures": [
+    "gestureCeaseFire"
+   ]
+  },
+  {
+   "id": "Attack",
+   "name": {
+    "en": "Attack",
+    "pl": "Atak"
+   },
+   "icon": "SignalAttack",
+   "gestures": [
+    "gestureGo",
+    "gestureGoB"
+   ]
+  },
+  {
+   "id": "ContactLeft",
+   "name": {
+    "en": "Contact Left",
+    "pl": "Kontakt z lewej"
+   },
+   "icon": "ContactLeft",
+   "gestures": [
+    "ace_gestures_point"
+   ]
+  },
+  {
+   "id": "Hold",
+   "name": {
+    "en": "Hold",
+    "pl": "Stój"
+   },
+   "icon": "SignalHalt",
+   "gestures": [
+    "ace_gestures_hold"
+   ]
+  },
+  {
+   "id": "Freeze",
+   "name": {
+    "en": "Freeze",
+    "pl": "Bez ruchu"
+   },
+   "icon": "SignalFreeze",
+   "gestures": [
+    "ace_gestures_freeze"
+   ]
+  },
+  {
+   "id": "TakeCover",
+   "name": {
+    "en": "Take Cover",
+    "pl": "Kryć się"
+   },
+   "icon": "SignalTakeCover",
+   "gestures": [
+    "ace_gestures_cover"
+   ]
+  },
+  {
+   "id": "Silence",
+   "name": {
+    "en": "Silence",
+    "pl": "Cisza"
+   },
+   "icon": "SignalSilence",
+   "gestures": []
+  },
+  {
+   "id": "Disperse",
+   "name": {
+    "en": "Disperse",
+    "pl": "Rozproszyć się"
+   },
+   "icon": "SignalDisperse",
+   "gestures": []
+  },
+  {
+   "id": "Listen",
+   "name": {
+    "en": "Listen",
+    "pl": "Słuchać"
+   },
+   "icon": "SignalListen",
+   "gestures": []
+  },
+  {
+   "id": "Look",
+   "name": {
+    "en": "Watch",
+    "pl": "Obserwować"
+   },
+   "icon": "SignalLook",
+   "gestures": [
+    "ace_gestures_point"
+   ]
+  },
+  {
+   "id": "AllClear",
+   "name": {
+    "en": "All Clear",
+    "pl": "Czysto"
+   },
+   "icon": "SignalAllClear",
+   "gestures": []
+  },
+  {
+   "id": "Wedge",
+   "name": {
+    "en": "Wedge",
+    "pl": "Klin"
+   },
+   "icon": "FormationWedge",
+   "gestures": []
+  },
+  {
+   "id": "EchelonR",
+   "name": {
+    "en": "Echelon Right",
+    "pl": "Schody w prawo"
+   },
+   "icon": "FormationEchelonR",
+   "gestures": []
+  },
+  {
+   "id": "Line",
+   "name": {
+    "en": "Line",
+    "pl": "Tyraliera"
+   },
+   "icon": "FormationLine",
+   "gestures": []
+  },
+  {
+   "id": "Herringbone",
+   "name": {
+    "en": "Herringbone",
+    "pl": "Jodełka"
+   },
+   "icon": "FormationHerringbone",
+   "gestures": []
+  },
+  {
+   "id": "Column",
+   "name": {
+    "en": "Column",
+    "pl": "Kolumna"
+   },
+   "icon": "FormationColumn",
+   "gestures": []
+  },
+  {
+   "id": "StaggeredColumn",
+   "name": {
+    "en": "Staggered Column",
+    "pl": "Kolumna naprzemienna"
+   },
+   "icon": "FormationStaggeredColumn",
+   "gestures": []
+  },
+  {
+   "id": "Vee",
+   "name": {
+    "en": "Vee",
+    "pl": "Odwrócony klin"
+   },
+   "icon": "FormationVee",
+   "gestures": []
+  },
+  {
+   "id": "EchelonL",
+   "name": {
+    "en": "Echelon Left",
+    "pl": "Schody w lewo"
+   },
+   "icon": "FormationEchelonL",
+   "gestures": []
+  },
+  {
+   "id": "MedicForward",
+   "name": {
+    "en": "Medic Forward",
+    "pl": "Medyk do mnie"
+   },
+   "icon": "MedicForward",
+   "gestures": []
+  },
+  {
+   "id": "RTOForward",
+   "name": {
+    "en": "RTO Forward",
+    "pl": "Radiooperator do mnie"
+   },
+   "icon": "RTOForward",
+   "gestures": []
+  },
+  {
+   "id": "PLForward",
+   "name": {
+    "en": "PL Forward",
+    "pl": "Dowódca plutonu do mnie"
+   },
+   "icon": "PLForward",
+   "gestures": []
+  },
+  {
+   "id": "PSgtForward",
+   "name": {
+    "en": "PSG Forward",
+    "pl": "Pomocnik dowódcy do mnie"
+   },
+   "icon": "PSgtForward",
+   "gestures": []
+  },
+  {
+   "id": "Affirmative",
+   "name": {
+    "en": "Affirmative",
+    "pl": "Tak"
+   },
+   "icon": "ReplyAffirmative",
+   "gestures": [
+    "gestureYes"
+   ]
+  },
+  {
+   "id": "SayAgain",
+   "name": {
+    "en": "Say Again",
+    "pl": "Powtórz"
+   },
+   "icon": "ReplySayAgain",
+   "gestures": []
+  },
+  {
+   "id": "Negative",
+   "name": {
+    "en": "Negative",
+    "pl": "Nie"
+   },
+   "icon": "ReplyNegative",
+   "gestures": [
+    "gestureNo"
+   ]
+  },
+  {
+   "id": "Ready",
+   "name": {
+    "en": "Ready",
+    "pl": "Gotowy"
+   },
+   "icon": "ReplyReady",
+   "gestures": [
+    "gestureHi"
+   ]
+  },
+  {
+   "id": "NumberOne",
+   "name": {
+    "en": "Number One",
+    "pl": "Jeden"
+   },
+   "icon": "NumberOne",
+   "gestures": []
+  },
+  {
+   "id": "NumberTwo",
+   "name": {
+    "en": "Number Two",
+    "pl": "Dwa"
+   },
+   "icon": "NumberTwo",
+   "gestures": []
+  },
+  {
+   "id": "NumberThree",
+   "name": {
+    "en": "Number Three",
+    "pl": "Trzy"
+   },
+   "icon": "NumberThree",
+   "gestures": []
+  },
+  {
+   "id": "NumberFour",
+   "name": {
+    "en": "Number Four",
+    "pl": "Cztery"
+   },
+   "icon": "NumberFour",
+   "gestures": []
+  },
+  {
+   "id": "NumberFive",
+   "name": {
+    "en": "Number Five",
+    "pl": "Pięć"
+   },
+   "icon": "NumberFive",
+   "gestures": []
+  },
+  {
+   "id": "NumberSix",
+   "name": {
+    "en": "Number Six",
+    "pl": "Sześć"
+   },
+   "icon": "NumberSix",
+   "gestures": []
+  },
+  {
+   "id": "NumberSeven",
+   "name": {
+    "en": "Number Seven",
+    "pl": "Siedem"
+   },
+   "icon": "NumberSeven",
+   "gestures": []
+  },
+  {
+   "id": "NumberEight",
+   "name": {
+    "en": "Number Eight",
+    "pl": "Osiem"
+   },
+   "icon": "NumberEight",
+   "gestures": []
+  },
+  {
+   "id": "NumberNine",
+   "name": {
+    "en": "Number Nine",
+    "pl": "Dziewięć"
+   },
+   "icon": "NumberNine",
+   "gestures": []
+  },
+  {
+   "id": "NumberZero",
+   "name": {
+    "en": "Number Zero",
+    "pl": "Zero"
+   },
+   "icon": "NumberZero",
+   "gestures": []
+  }
+ ],
+ "presets": [
+  {
+   "id": "Default",
+   "name": {
+    "en": "Default (48 signals, 7 categories)",
+    "pl": "Domyślne (48 sygnałów, 7 kategorii)"
+   },
+   "items": [
+    [
+     "m",
+     "Movement"
+    ],
+    [
+     "m",
+     "Combat"
+    ],
+    [
+     "m",
+     "Security"
+    ],
+    [
+     "m",
+     "Formations"
+    ],
+    [
+     "m",
+     "Call"
+    ],
+    [
+     "m",
+     "Replies"
+    ],
+    [
+     "m",
+     "Numbers"
+    ]
+   ]
+  },
+  {
+   "id": "Simple",
+   "name": {
+    "en": "Simple (8 signals, no submenus)",
+    "pl": "Proste (8 sygnałów, bez podmenu)"
+   },
+   "items": [
+    [
+     "a",
+     "Advance"
+    ],
+    [
+     "a",
+     "FollowMe"
+    ],
+    [
+     "a",
+     "EnemySpotted"
+    ],
+    [
+     "a",
+     "TakeCover"
+    ],
+    [
+     "a",
+     "Hold"
+    ],
+    [
+     "a",
+     "Rally"
+    ],
+    [
+     "a",
+     "Negative"
+    ],
+    [
+     "a",
+     "Affirmative"
+    ]
+   ]
+  }
+ ],
+ "icons": [
+  "CategoryCall",
+  "CategoryCombat",
+  "CategoryFormations",
+  "CategoryMovement",
+  "CategoryNumbers",
+  "CategoryReplies",
+  "CategorySecurity",
+  "ContactLeft",
+  "ContactRight",
+  "FormationColumn",
+  "FormationEchelonL",
+  "FormationEchelonR",
+  "FormationHerringbone",
+  "FormationLine",
+  "FormationStaggeredColumn",
+  "FormationVee",
+  "FormationWedge",
+  "IconAmmo",
+  "IconArrowDown",
+  "IconArrowLeft",
+  "IconArrowRight",
+  "IconArrowUp",
+  "IconBinoculars",
+  "IconBoat",
+  "IconCar",
+  "IconChat",
+  "IconCheck",
+  "IconClock",
+  "IconCross",
+  "IconDoor",
+  "IconDrone",
+  "IconEye",
+  "IconFire",
+  "IconFlag",
+  "IconFuel",
+  "IconGear",
+  "IconGrenade",
+  "IconGroup",
+  "IconHelicopter",
+  "IconHouse",
+  "IconKey",
+  "IconLight",
+  "IconLock",
+  "IconMedical",
+  "IconMine",
+  "IconParachute",
+  "IconPin",
+  "IconPlane",
+  "IconQuestion",
+  "IconRadio",
+  "IconSkull",
+  "IconStar",
+  "IconStop",
+  "IconTank",
+  "IconTruck",
+  "IconWarning",
+  "IconWheel",
+  "IconWrench",
+  "MedicForward",
+  "MoveAdvance",
+  "MoveBackward",
+  "MoveDismount",
+  "MoveLeft",
+  "MoveMount",
+  "MoveRight",
+  "NumberEight",
+  "NumberFive",
+  "NumberFour",
+  "NumberNine",
+  "NumberOne",
+  "NumberSeven",
+  "NumberSix",
+  "NumberThree",
+  "NumberTwo",
+  "NumberZero",
+  "PLForward",
+  "PSgtForward",
+  "ReplyAffirmative",
+  "ReplyNegative",
+  "ReplyReady",
+  "ReplySayAgain",
+  "RTOForward",
+  "SignalAllClear",
+  "SignalAttack",
+  "SignalCircle",
+  "SignalDisperse",
+  "SignalEnemySpotted",
+  "SignalEngage",
+  "SignalFollow",
+  "SignalFreeze",
+  "SignalHalt",
+  "SignalHoldFire",
+  "SignalListen",
+  "SignalLook",
+  "SignalRally",
+  "SignalSilence",
+  "SignalTakeCover"
+ ]
+}
