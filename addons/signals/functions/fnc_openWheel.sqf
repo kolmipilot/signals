@@ -29,6 +29,7 @@ uiNamespace setVariable [QGVAR(wheelDisplay), _display];
 GVAR(wheelOpenTime) = diag_tickTime;
 GVAR(wheelSelection) = "";
 GVAR(wheelHover) = [-1, 0];
+GVAR(wheelSlice) = [-1, -1];
 
 // The display swallows the input, so CBA has to be told about it. Needed for the key release.
 _display displayAddEventHandler ["KeyDown", {
@@ -47,23 +48,39 @@ _display displayAddEventHandler ["MouseButtonDown", {
 }];
 _display displayAddEventHandler ["MouseZChanged", {
     params ["", "_change"];
-    private _count = count GVAR(categories);
+    if (GVAR(wheelSingle)) exitWith {};
+
+    // Next submenu, actions are skipped
+    private _count = count GVAR(wheel);
+    private _step = [1, _count - 1] select (_change > 0);
+    private _index = GVAR(wheelCategory);
+    for "_i" from 1 to _count do {
+        _index = (_index + _step) mod _count;
+        if (GVAR(wheel) select _index select 2 isNotEqualTo []) exitWith {};
+    };
     GVAR(wheelHover) set [1, 1e39]; // the slice below the cursor must not switch it back
-    [(GVAR(wheelCategory) + ([1, -1] select (_change > 0)) + _count) mod _count] call FUNC(setCategory);
+    [_index] call FUNC(setCategory);
 }];
 
 private _radius = GVAR(wheelScale) * safeZoneH / 2;
 [_display, "center", COLOR_CENTER, RADIUS_CENTER * 0.95] call FUNC(createSlice);
-[_display, "rim", COLOR_RIM] call FUNC(createSlice);
+private _rim = [_display, ["rim", "rimSingle"] select GVAR(wheelSingle), COLOR_RIM] call FUNC(createSlice);
+_display setVariable [QGVAR(rim), _rim];
 
-private _count = count GVAR(categories);
+// Main ring: submenus and actions, or a single ring with actions only
+private _count = count GVAR(wheel);
 private _slices = [];
-private _icons = [];
 {
+    _x params ["_name", "_icon"];
     private _angle = _forEachIndex * 360 / _count;
-    _slices pushBack ([_display, format ["inner%1_%2", _count, _forEachIndex], COLOR_SLICE] call FUNC(createSlice));
-    _icons pushBack ([_display, _x select 2, _angle, RADIUS_INNER_ICON, 0.13] call FUNC(createIcon));
-} forEach GVAR(categories);
+    if (GVAR(wheelSingle)) then {
+        private _slice = [_display, format ["full%1_%2", _count, _forEachIndex], COLOR_SLICE] call FUNC(createSlice);
+        _slices pushBack ([_slice] + ([_display, _icon, _angle, RADIUS_SINGLE_ICON, 0.24, _name] call FUNC(createIcon)));
+    } else {
+        private _slice = [_display, format ["inner%1_%2", _count, _forEachIndex], COLOR_SLICE] call FUNC(createSlice);
+        _slices pushBack [_slice, [_display, _icon, _angle, RADIUS_INNER_ICON, 0.13] call FUNC(createIcon)];
+    };
+} forEach GVAR(wheel);
 
 // Preview of the selected signal, above its name
 private _preview = [_display, "", 0, 0.065, 0.19] call FUNC(createIcon);
@@ -79,8 +96,7 @@ _label ctrlSetBackgroundColor [0, 0, 0, 0];
 _label ctrlEnable false;
 _label ctrlCommit 0;
 
-_display setVariable [QGVAR(innerSlices), _slices];
-_display setVariable [QGVAR(innerIcons), _icons];
+_display setVariable [QGVAR(mainControls), _slices];
 _display setVariable [QGVAR(label), _label];
 _display setVariable [QGVAR(outerControls), []];
 

@@ -33,11 +33,25 @@ _receivers pushBackUnique _unit;
 private _gestures = GVAR(signals) get _id select 2;
 if (_gestures isNotEqualTo []) then {
     private _gesture = selectRandom _gestures;
-    if (_gesture select [0, 4] == "ace_") then {
-        _gesture call ACEFUNC(gestures,playSignal); // picks the variant for the current stance
-    } else {
-        [_unit, _gesture] call ACEFUNC(common,doGesture);
+    switch (true) do {
+        // Picks the variant for the current stance
+        case (_gesture select [0, 13] == "ace_gestures_"): {
+            _gesture call ACEFUNC(gestures,playSignal);
+        };
+        // Full body animation
+        case (isClass (configFile >> "CfgMovesMaleSdr" >> "States" >> _gesture)): {
+            [_unit, _gesture, 1] call ACEFUNC(common,doAnimation);
+        };
+        default {
+            [_unit, _gesture] call ACEFUNC(common,doGesture);
+        };
     };
+};
+
+switch (GVAR(signals) get _id param [5, -1]) do {
+    case SCRIPT_LOCAL: {[_unit, _id] call FUNC(runScript)};
+    case SCRIPT_RECEIVERS: {[QGVAR(runScript), [_unit, _id], _receivers] call CBA_fnc_targetEvent};
+    case SCRIPT_SERVER: {[QGVAR(runScript), [_unit, _id]] call CBA_fnc_serverEvent};
 };
 
 true

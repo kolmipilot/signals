@@ -29,29 +29,42 @@ private _fnc_slice = {
     floor ((_angle + 360 + _step / 2) / _step) mod _count
 };
 
-private _selection = "";
+// [ring, slice]. Ring 0: main, 1: submenu
+private _slice = [-1, -1];
+private _hovered = -1;
 
-if (_distance > RADIUS_SPLIT) then {
+if (_distance > RADIUS_CENTER) then {
+    private _main = [count GVAR(wheel)] call _fnc_slice;
+    if (GVAR(wheelSingle)) exitWith {_slice = [0, _main]};
+
+    if (_distance <= RADIUS_SPLIT) exitWith {
+        _hovered = _main;
+        if (GVAR(wheel) select _main select 2 isEqualTo []) then {_slice = [0, _main]};
+    };
+
     // No outer limit, a quick flick in the right direction is enough
-    private _ids = GVAR(categories) select GVAR(wheelCategory) select 3;
-    _selection = _ids select ([count _ids] call _fnc_slice);
+    private _ids = GVAR(wheel) select GVAR(wheelCategory) select 2;
+    _slice = if (_ids isEqualTo []) then {
+        [0, GVAR(wheelCategory)] // an action of the main ring has no outer ring, moving further out keeps it selected
+    } else {
+        [1, [count _ids] call _fnc_slice]
+    };
 };
 
-if (_distance > RADIUS_CENTER && {_distance <= RADIUS_SPLIT}) then {
-    private _category = [count GVAR(categories)] call _fnc_slice;
-    GVAR(wheelHover) params ["_hovered", "_since"];
-    if (_category != _hovered) then {
+if (_hovered >= 0) then {
+    GVAR(wheelHover) params ["_last", "_since"];
+    if (_hovered != _last) then {
         _since = diag_tickTime;
-        GVAR(wheelHover) = [_category, _since];
+        GVAR(wheelHover) = [_hovered, _since];
     };
-    if (_category != GVAR(wheelCategory) && {diag_tickTime - _since >= CATEGORY_DWELL}) then {
+    if (_hovered != GVAR(wheelCategory) && {diag_tickTime - _since >= CATEGORY_DWELL}) then {
         GVAR(wheelHover) set [1, 1e39];
-        [_category] call FUNC(setCategory);
+        [_hovered] call FUNC(setCategory);
     };
 } else {
     GVAR(wheelHover) = [-1, 0];
 };
 
-if (_selection != GVAR(wheelSelection)) then {
-    [_selection] call FUNC(selectSignal);
+if (_slice isNotEqualTo GVAR(wheelSlice)) then {
+    _slice call FUNC(selectSignal);
 };

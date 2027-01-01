@@ -1,0 +1,51 @@
+# Web editor for the Eden module. Tested on every change, published from main to https://kolmipilot.github.io/signals/
+name: Wheel editor
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - web/**
+      - .github/workflows/wheel-editor.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - web/**
+      - .github/workflows/wheel-editor.yml
+
+concurrency:
+  group: wheel-editor-${{ github.ref }}
+
+jobs:
+  editor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Publish to the gh-pages branch
+        if: github.event_name == 'push'
+        run: |
+          git fetch origin gh-pages
+          git worktree add -B gh-pages ../pages origin/gh-pages
+          cd ../pages
+          git rm -rq .
+          cp -r ../web/dist/. .
+          touch .nojekyll
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Publish ${GITHUB_SHA}"
+          git push origin gh-pages

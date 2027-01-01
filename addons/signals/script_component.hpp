@@ -5,6 +5,17 @@
 #define COMPONENT_BEAUTIFIED signals
 
 
+// Code of the web editor
+#define WHEEL_EDITOR_URL "https://kolmipilot.github.io/signals/"
+#define WHEEL_CODE_VERSION 1
+#define MAX_ENTRIES 10
+// Nested arrays in the code: wheel, items, submenu, its actions, action
+#define MAX_DEPTH 5
+// Where the own script of a signal runs
+#define SCRIPT_LOCAL 0
+#define SCRIPT_RECEIVERS 1
+#define SCRIPT_SERVER 2
+
 #define GUI_GRID_X	(0)
 #define GUI_GRID_Y	(0)
 #define GUI_GRID_W	(0.025)

@@ -74,6 +74,10 @@
                 <English>Security</English>
                 <Polish>Ostrożność</Polish>
             </Key>
+            <Key ID="STR_kolmi_signals_category_Sog">
+                <English>SOG Prairie Fire</English>
+                <Polish>SOG Prairie Fire</Polish>
+            </Key>
         </Container>
         <Container name="Interface">
             <Key ID="STR_kolmi_signals_keybind_desc">
@@ -102,6 +106,78 @@
             </Key>
         </Container>
         <Container name="Signals">
+            <Key ID="STR_kolmi_signals_error_count">
+                <English>The main menu and every submenu need 1 to 10 entries.</English>
+                <Polish>Menu główne i każde podmenu musi mieć od 1 do 10 pozycji.</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_error_empty">
+                <English>The wheel code is empty.</English>
+                <Polish>Kod koła jest pusty.</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_error_format">
+                <English>The wheel code is damaged or incomplete. Copy it again from the editor.</English>
+                <Polish>Kod koła jest uszkodzony lub niepełny. Skopiuj go ponownie z edytora.</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_error_prefix">
+                <English>Signal wheel: the code could not be loaded, the default wheel is used.</English>
+                <Polish>Koło sygnałów: nie udało się wczytać kodu, działa domyślne koło.</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_error_version">
+                <English>The wheel code needs a newer version of the mod.</English>
+                <Polish>Kod koła wymaga nowszej wersji moda.</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_module">
+                <English>Signal Wheel</English>
+                <Polish>Koło sygnałów</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_module_category">
+                <English>Hand Signals</English>
+                <Polish>Sygnały ręczne</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_module_code">
+                <English>Wheel code</English>
+                <Polish>Kod koła</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_module_code_desc">
+                <English>Code copied from the web editor. Only used if the wheel is set to Custom.</English>
+                <Polish>Kod skopiowany z edytora na stronie. Działa tylko, gdy wybrano koło Własne.</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_module_desc">
+                <English>Sets the signal wheel for every player of this mission. Pick a ready-made wheel, or build your own in the web editor and paste its code.</English>
+                <Polish>Ustawia koło sygnałów wszystkim graczom na tej misji. Wybierz gotowe koło albo ułóż własne w edytorze na stronie i wklej jego kod.</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_module_editor">
+                <English>Web editor</English>
+                <Polish>Edytor na stronie</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_module_openEditor">
+                <English>Open the wheel editor</English>
+                <Polish>Otwórz edytor koła</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_module_preset">
+                <English>Wheel</English>
+                <Polish>Koło</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_module_preset_desc">
+                <English>Choose Custom to use the code from the web editor</English>
+                <Polish>Wybierz Własne, aby użyć kodu z edytora na stronie</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_preset_Custom">
+                <English>Custom (paste the code below)</English>
+                <Polish>Własne (wklej kod poniżej)</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_preset_Default">
+                <English>Default (48 signals, 7 categories)</English>
+                <Polish>Domyślne (48 sygnałów, 7 kategorii)</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_preset_Simple">
+                <English>Simple (8 signals, no submenus)</English>
+                <Polish>Proste (8 sygnałów, bez podmenu)</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_preset_Sog">
+                <English>SOG Prairie Fire (10 signals, SOG required)</English>
+                <Polish>SOG Prairie Fire (10 sygnałów, wymaga SOG)</Polish>
+            </Key>
             <Key ID="STR_kolmi_signals_signal_Advance">
                 <English>Advance</English>
                 <Polish>Naprzód</Polish>
@@ -278,6 +354,70 @@
                 <English>Silence</English>
                 <Polish>Cisza</Polish>
             </Key>
+            <Key ID="STR_kolmi_signals_signal_SogAttack">
+                <English>Attack!</English>
+                <Polish>Atak!</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogColumn">
+                <English>Form: Column</English>
+                <Polish>Szyk: Kolumna</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogCover">
+                <English>Cover</English>
+                <Polish>Kryć się</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogDoubleTime">
+                <English>Double-time</English>
+                <Polish>Biegiem</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogEnemySpotted">
+                <English>Enemy spotted!</English>
+                <Polish>Widzę wroga!</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogFreeze">
+                <English>Freeze</English>
+                <Polish>Bez ruchu</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogGetDown">
+                <English>Get down</English>
+                <Polish>Padnij</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogLine">
+                <English>Form: Line</English>
+                <Polish>Szyk: Tyraliera</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogMoveLeft">
+                <English>Move left</English>
+                <Polish>W lewo</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogMoveOut">
+                <English>Move out</English>
+                <Polish>Ruszamy</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogMoveRight">
+                <English>Move right</English>
+                <Polish>W prawo</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogNo">
+                <English>No</English>
+                <Polish>Nie</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogOK">
+                <English>OK</English>
+                <Polish>OK</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogObserve">
+                <English>Observe</English>
+                <Polish>Obserwuj</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogRegroup">
+                <English>Regroup</English>
+                <Polish>Zbiórka</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogTrap">
+                <English>Trap!</English>
+                <Polish>Pułapka!</Polish>
+            </Key>
             <Key ID="STR_kolmi_signals_signal_StaggeredColumn">
                 <English>Staggered Column</English>
                 <Polish>Kolumna naprzemienna</Polish>
@@ -293,6 +433,10 @@
             <Key ID="STR_kolmi_signals_signal_Wedge">
                 <English>Wedge</English>
                 <Polish>Klin</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_warning_sog">
+                <English>Signal wheel: this wheel needs SOG Prairie Fire, which is not loaded. Similar gestures and icons are used.</English>
+                <Polish>Koło sygnałów: to koło wymaga SOG Prairie Fire, a nie jest wczytane. Używane są podobne gesty i ikony.</Polish>
             </Key>
         </Container>
     </Package>

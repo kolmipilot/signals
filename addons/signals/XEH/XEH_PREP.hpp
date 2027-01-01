@@ -1,4 +1,9 @@
 PREP(initSignals);
+PREP(decodeWheel);
+PREP(buildWheel);
+PREP(setWheel);
+PREP(moduleWheel);
+PREP(runScript);
 PREP(canSignal);
 PREP(sendSignal);
 PREP(showSignal);

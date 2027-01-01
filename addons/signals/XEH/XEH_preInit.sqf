@@ -8,10 +8,11 @@ PREP_RECOMPILE_END;
 
 GVAR(actionsCache) = [objNull, []];
 GVAR(wheelPFH) = -1;
-GVAR(wheelCategory) = 0;
 GVAR(wheelSelection) = "";
+GVAR(customSignals) = [];
 
 call FUNC(initSignals);
+["Default"] call FUNC(setWheel);
 
 #include "initSettings.inc.sqf"
 #include "initKeybinds.inc.sqf"
