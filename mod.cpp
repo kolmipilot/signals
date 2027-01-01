@@ -13,7 +13,7 @@ logoOver        = "img\SignalIcon1024x1024.paa";                                
 tooltip         = "kolmipilot's hand signals";                                                                                          // Tooltip displayed when the mouse is left over, in the main menu
 tooltipOwned    = "kolmipilot's hand signals";                                                                                                          // Tool tip displayed when the mouse is left over, in the main menu
 overview        = "mod that adds hand signals";                 // Overview text, displayed from the extension menu
-description     = "This mod adds configurable hands signals accesible from ace menu or inetraction wheel";                                                     // Probably in context with action
+description     = "This mod adds configurable hand signals accessible from the ACE menu or the signal wheel";                                                     // Probably in context with action
 action          = "https://github.com/kolmipilot/signals";                                                                                                // Website URL, that can accessed from the expansions menu 
 actionName      = "GitHub";                                                                                                                        // label of button/tooltip in extension menu
 

@@ -32,4 +32,6 @@ class CfgPatches {
 };
 
 #include "XEH\CfgXEH.hpp"
+#include "CfgSignals.hpp"
+#include "RscDisplayWheel.hpp"
 #include "cfgVehicles.hpp"

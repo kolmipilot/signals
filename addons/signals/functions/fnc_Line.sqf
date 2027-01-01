@@ -1,29 +1,20 @@
 #include "../script_component.hpp"
-
 /*
-* Author: kolmipilot
-* Line formation hand signal
-*
-* Arguments:
-* 0 - _unit;
-* Return Value:
-* None
-*
-* Example:
-* [] call kolmi_fnc_signals_Line;
-*
-* Public: No
-*/
+ * Author: kolmipilot
+ * Line hand signal. Shortcut for kolmi_signals_fnc_sendSignal, the signal itself is defined in CfgSignals.hpp.
+ *
+ * Arguments:
+ * 0: Unit <OBJECT>
+ *
+ * Return Value:
+ * Signal was sent <BOOL>
+ *
+ * Example:
+ * [player] call kolmi_signals_fnc_Line;
+ *
+ * Public: No
+ */
 
-params ["_player"];
+params ["_unit"];
 
-private _playerName = [_player, false, true] call ace_common_fnc_getName;  
-private _text = format["LINE FORMATION <br/><t size='0.7'>%1</t>", _playerName];
-
-private _nearPlayers = allPlayers select {
-    _x distance _player <= GVAR(signalDistance)
-};
-
-{
-    [_text, QPATHTOF(img\FormationLine.paa), [1, 1, 1], _x, 2] call ace_common_fnc_displayTextPicture;
-} forEach _nearPlayers;
+[_unit, "Line"] call FUNC(sendSignal)

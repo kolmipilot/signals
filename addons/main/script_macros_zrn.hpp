@@ -43,6 +43,9 @@
 #define QQPVAR(var1) QUOTE(QPVAR(var1))
 
 //acefunc
+#ifndef ACE_PREFIX
+    #define ACE_PREFIX ace
+#endif
 #define ACEFUNC(module,function)    TRIPLES(DOUBLES(ACE_PREFIX,module),fnc,function)
 #define QACEFUNC(module,function)   QUOTE(ACEFUNC(module,function))
 
