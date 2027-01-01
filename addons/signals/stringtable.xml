@@ -334,6 +334,10 @@
                 <English>PSG Forward</English>
                 <Polish>Pomocnik dowódcy do mnie</Polish>
             </Key>
+            <Key ID="STR_kolmi_signals_signal_RTOForward">
+                <English>RTO Forward</English>
+                <Polish>Radiooperator do mnie</Polish>
+            </Key>
             <Key ID="STR_kolmi_signals_signal_Rally">
                 <English>Rally</English>
                 <Polish>Zbiórka</Polish>
@@ -341,10 +345,6 @@
             <Key ID="STR_kolmi_signals_signal_Ready">
                 <English>Ready</English>
                 <Polish>Gotowy</Polish>
-            </Key>
-            <Key ID="STR_kolmi_signals_signal_RTOForward">
-                <English>RTO Forward</English>
-                <Polish>Radiooperator do mnie</Polish>
             </Key>
             <Key ID="STR_kolmi_signals_signal_SayAgain">
                 <English>Say Again</English>
@@ -402,13 +402,13 @@
                 <English>No</English>
                 <Polish>Nie</Polish>
             </Key>
-            <Key ID="STR_kolmi_signals_signal_SogObserve">
-                <English>Observe</English>
-                <Polish>Obserwuj</Polish>
-            </Key>
             <Key ID="STR_kolmi_signals_signal_SogOK">
                 <English>OK</English>
                 <Polish>OK</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SogObserve">
+                <English>Observe</English>
+                <Polish>Obserwuj</Polish>
             </Key>
             <Key ID="STR_kolmi_signals_signal_SogRegroup">
                 <English>Regroup</English>
