@@ -1,31 +1,20 @@
 #include "../script_component.hpp"
-
 /*
-* Author: kolmipilot
-* Move right
-*
-* Arguments:
-* 0 - _unit;
-* Return Value:
-* None
-*
-* Example:
-* [] call kolmi_fnc_signals_MoveRight;
-*
-* Public: No
-*/
+ * Author: kolmipilot
+ * MoveRight hand signal. Shortcut for kolmi_signals_fnc_sendSignal, the signal itself is defined in CfgSignals.hpp.
+ *
+ * Arguments:
+ * 0: Unit <OBJECT>
+ *
+ * Return Value:
+ * Signal was sent <BOOL>
+ *
+ * Example:
+ * [player] call kolmi_signals_fnc_MoveRight;
+ *
+ * Public: No
+ */
 
-params ["_player"];
+params ["_unit"];
 
-private _playerName = [_player, false, true] call ace_common_fnc_getName;  
-private _text = format["MOVE RIGHT <br/><t size='0.7'>%1</t>", _playerName];
-
-private _nearPlayers = allPlayers select {
-    _x distance _player <= GVAR(signalDistance)
-};
-
-{
-    [_text, QPATHTOF(img\MoveRight.paa), [1, 1, 1], _x, 2] call ace_common_fnc_displayTextPicture;
-} forEach _nearPlayers;
-
-[ARR_2(_player,selectRandom [ARR_2('gestureGo','gestureGoB')])] call ace_common_fnc_doGesture;
+[_unit, "MoveRight"] call FUNC(sendSignal)

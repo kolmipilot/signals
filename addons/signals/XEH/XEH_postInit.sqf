@@ -1,3 +1,5 @@
 #include "../script_component.hpp"
 
-#define CBA_SETTINGS_CAT LSTRING(cba_name)
+if (!hasInterface) exitWith {};
+
+[QGVAR(showSignal), LINKFUNC(showSignal)] call CBA_fnc_addEventHandler;

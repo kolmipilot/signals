@@ -1,29 +1,20 @@
 #include "../script_component.hpp"
-
 /*
-* Author: kolmipilot
-* Number Five Hand Signal
-*
-* Arguments:
-* 0 - _unit;
-* Return Value:
-* None
-*
-* Example:
-* [] call kolmi_fnc_signals_NumberFive;
-*
-* Public: No
-*/
+ * Author: kolmipilot
+ * NumberFive hand signal. Shortcut for kolmi_signals_fnc_sendSignal, the signal itself is defined in CfgSignals.hpp.
+ *
+ * Arguments:
+ * 0: Unit <OBJECT>
+ *
+ * Return Value:
+ * Signal was sent <BOOL>
+ *
+ * Example:
+ * [player] call kolmi_signals_fnc_NumberFive;
+ *
+ * Public: No
+ */
 
-params ["_player"];
+params ["_unit"];
 
-private _playerName = [_player, false, true] call ace_common_fnc_getName;  
-private _text = format["Number Five <br/><t size='0.7'>%1</t>", _playerName];
-
-private _nearPlayers = allPlayers select {
-    _x distance _player <= GVAR(signalDistance)
-};
-
-{
-    [_text, QPATHTOF(img\NumberFive.paa), [1, 1, 1], _x, 2] call ace_common_fnc_displayTextPicture;
-} forEach _nearPlayers;
+[_unit, "NumberFive"] call FUNC(sendSignal)

@@ -2,23 +2,297 @@
 <Project name="kolmi">
     <Package name="signals">
         <Container name="CBA_Settings">
+            <Key ID="STR_kolmi_signals_set_wheelColor">
+                <English>Wheel highlight color</English>
+                <Polish>Kolor podświetlenia koła</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_set_wheelColor_desc">
+                <English>Color of the selected slice.</English>
+                <Polish>Kolor wybranego pola.</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_set_wheelScale">
+                <English>Wheel size</English>
+                <Polish>Rozmiar koła</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_set_wheelScale_desc">
+                <English>Diameter of the signal wheel relative to the screen height.</English>
+                <Polish>Średnica koła sygnałów względem wysokości ekranu.</Polish>
+            </Key>
             <Key ID="STR_kolmi_signals_setting_string_DISTANCE">
-                <English>Distance at signals wll be shown</English>
+                <English>Signal distance</English>
+                <Polish>Zasięg sygnałów</Polish>
             </Key>
             <Key ID="STR_kolmi_signals_setting_string_DISTANCE_DISC">
-                <English>Distance at signals wll be shown</English>
+                <English>Players within this distance (in meters) see the signal.</English>
+                <Polish>Gracze w tej odległości (w metrach) widzą sygnał.</Polish>
             </Key>
             <Key ID="STR_kolmi_signals_setting_string_enable">
-                <Original>Enable</Original>
+                <English>Enable</English>
+                <Polish>Włącz</Polish>
             </Key>
             <Key ID="STR_kolmi_signals_setting_string_enable_desc">
-                <English>Will Enable the signals System.</English>
+                <English>Enables the hand signals: wheel, ACE menu and keybinds.</English>
+                <Polish>Włącza sygnały ręczne: koło, menu ACE i skróty klawiszowe.</Polish>
             </Key>
         </Container>
         <Container name="CBA_Settings_Categories">
             <Key ID="STR_kolmi_signals_set_cat_main">
-                <Original>kolmi - signals</Original>
                 <English>kolmi - signals</English>
+                <Polish>kolmi - signals</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_set_cat_wheel">
+                <English>Signal wheel</English>
+                <Polish>Koło sygnałów</Polish>
+            </Key>
+        </Container>
+        <Container name="Categories">
+            <Key ID="STR_kolmi_signals_category_Call">
+                <English>Call Forward</English>
+                <Polish>Wezwij</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_category_Combat">
+                <English>Combat</English>
+                <Polish>Walka</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_category_Formations">
+                <English>Formations</English>
+                <Polish>Szyki</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_category_Movement">
+                <English>Movement</English>
+                <Polish>Ruch</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_category_Numbers">
+                <English>Numbers</English>
+                <Polish>Liczby</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_category_Replies">
+                <English>Replies</English>
+                <Polish>Odpowiedzi</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_category_Security">
+                <English>Security</English>
+                <Polish>Ostrożność</Polish>
+            </Key>
+        </Container>
+        <Container name="Interface">
+            <Key ID="STR_kolmi_signals_keybind_desc">
+                <English>Signal: %1</English>
+                <Polish>Sygnał: %1</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_menu">
+                <English>Signals</English>
+                <Polish>Sygnały</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_message_Formation">
+                <English>%1 formation</English>
+                <Polish>Szyk: %1</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Stop">
+                <English>Stop (same as Hold)</English>
+                <Polish>Stop (to samo co Stój)</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_wheel">
+                <English>Signal wheel</English>
+                <Polish>Koło sygnałów</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_wheel_desc">
+                <English>Hold the key, point at a signal and release. A short tap keeps the wheel open until you click. Mouse wheel changes the category, right click or Esc cancels.</English>
+                <Polish>Przytrzymaj klawisz, wskaż sygnał i puść. Krótkie naciśnięcie zostawia koło otwarte do kliknięcia. Rolka myszy zmienia kategorię, prawy przycisk lub Esc anuluje.</Polish>
+            </Key>
+        </Container>
+        <Container name="Signals">
+            <Key ID="STR_kolmi_signals_signal_Advance">
+                <English>Advance</English>
+                <Polish>Naprzód</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Affirmative">
+                <English>Affirmative</English>
+                <Polish>Tak</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_AllClear">
+                <English>All Clear</English>
+                <Polish>Czysto</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Attack">
+                <English>Attack</English>
+                <Polish>Atak</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_CeaseFire">
+                <English>Cease Fire</English>
+                <Polish>Wstrzymać ogień</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Column">
+                <English>Column</English>
+                <Polish>Kolumna</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_ContactLeft">
+                <English>Contact Left</English>
+                <Polish>Kontakt z lewej</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_ContactRight">
+                <English>Contact Right</English>
+                <Polish>Kontakt z prawej</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Dismount">
+                <English>Dismount</English>
+                <Polish>Z pojazdu</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Disperse">
+                <English>Disperse</English>
+                <Polish>Rozproszyć się</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_EchelonL">
+                <English>Echelon Left</English>
+                <Polish>Schody w lewo</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_EchelonR">
+                <English>Echelon Right</English>
+                <Polish>Schody w prawo</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_EnemySpotted">
+                <English>Enemy Spotted</English>
+                <Polish>Widzę wroga</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Engage">
+                <English>Engage</English>
+                <Polish>Otworzyć ogień</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_FollowMe">
+                <English>Follow Me</English>
+                <Polish>Za mną</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Freeze">
+                <English>Freeze</English>
+                <Polish>Bez ruchu</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Herringbone">
+                <English>Herringbone</English>
+                <Polish>Jodełka</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Hold">
+                <English>Hold</English>
+                <Polish>Stój</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Line">
+                <English>Line</English>
+                <Polish>Tyraliera</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Listen">
+                <English>Listen</English>
+                <Polish>Słuchać</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Look">
+                <English>Watch</English>
+                <Polish>Obserwować</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_MedicForward">
+                <English>Medic Forward</English>
+                <Polish>Medyk do mnie</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Mount">
+                <English>Mount Up</English>
+                <Polish>Do pojazdu</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_MoveBackward">
+                <English>Move Backward</English>
+                <Polish>Wycofać się</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_MoveLeft">
+                <English>Move Left</English>
+                <Polish>W lewo</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_MoveRight">
+                <English>Move Right</English>
+                <Polish>W prawo</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Negative">
+                <English>Negative</English>
+                <Polish>Nie</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_NumberEight">
+                <English>Number Eight</English>
+                <Polish>Osiem</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_NumberFive">
+                <English>Number Five</English>
+                <Polish>Pięć</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_NumberFour">
+                <English>Number Four</English>
+                <Polish>Cztery</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_NumberNine">
+                <English>Number Nine</English>
+                <Polish>Dziewięć</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_NumberOne">
+                <English>Number One</English>
+                <Polish>Jeden</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_NumberSeven">
+                <English>Number Seven</English>
+                <Polish>Siedem</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_NumberSix">
+                <English>Number Six</English>
+                <Polish>Sześć</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_NumberThree">
+                <English>Number Three</English>
+                <Polish>Trzy</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_NumberTwo">
+                <English>Number Two</English>
+                <Polish>Dwa</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_NumberZero">
+                <English>Number Zero</English>
+                <Polish>Zero</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_PLForward">
+                <English>PL Forward</English>
+                <Polish>Dowódca plutonu do mnie</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_PSgtForward">
+                <English>PSG Forward</English>
+                <Polish>Pomocnik dowódcy do mnie</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_RTOForward">
+                <English>RTO Forward</English>
+                <Polish>Radiooperator do mnie</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Rally">
+                <English>Rally</English>
+                <Polish>Zbiórka</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Ready">
+                <English>Ready</English>
+                <Polish>Gotowy</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_SayAgain">
+                <English>Say Again</English>
+                <Polish>Powtórz</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Silence">
+                <English>Silence</English>
+                <Polish>Cisza</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_StaggeredColumn">
+                <English>Staggered Column</English>
+                <Polish>Kolumna naprzemienna</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_TakeCover">
+                <English>Take Cover</English>
+                <Polish>Kryć się</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Vee">
+                <English>Vee</English>
+                <Polish>Odwrócony klin</Polish>
+            </Key>
+            <Key ID="STR_kolmi_signals_signal_Wedge">
+                <English>Wedge</English>
+                <Polish>Klin</Polish>
             </Key>
         </Container>
     </Package>
