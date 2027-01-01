@@ -17,6 +17,7 @@
 - Signals are sorted into seven categories: Movement, Combat, Security, Formations, Call Forward, Replies, Numbers. The wheel and the ACE menu share the same layout.
 - Icons have a light outline, so they stay readable on dark backgrounds.
 - New Move Left and Move Right icons, the soldier is now seen from behind and the arrow matches the direction.
+- New mod icon.
 - "Attack" now shows the message "ATTACK" instead of "RUSH".
 - Formation, number and call signals have no separate keybinds, as before. Existing keybinds are kept.
 
