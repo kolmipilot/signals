@@ -3,7 +3,10 @@ name: SQF Validator
 on:
   push:
     branches:
-       - main
+      - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
   check:
@@ -12,6 +15,6 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: '3.9'
+          python-version: '3.x'
           architecture: 'x64'
       - run: python tools/sqf_validator.py
